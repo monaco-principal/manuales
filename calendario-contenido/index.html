@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Calendario de contenido Mónaco</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="Qué día y a qué hora se sube cada uno de los 8 videos. Pon tu fecha y sale tu calendario.">
+<meta name="description" content="Qué día y a qué hora se sube cada uno de los 8 videos: 3, 3 y 2 en las tres semanas antes de abrir, a las 6 p. m.">
 <link rel="stylesheet" href="../assets/mapa.css">
 <script src="../assets/ruta.js" defer></script>
 <style>
@@ -66,12 +66,16 @@
   .semana b { display:block; font-size:13px; letter-spacing:.06em; text-transform:uppercase; color:var(--m-gris) }
   .semana span { display:block; margin-top:8px; font-size:14px; font-weight:700 }
   .semana .si { background:var(--m-oro); color:#fff } .semana .si b { color:#fff }
-  .semana .med { background:var(--m-oro-suave) } .semana .med b { color:var(--m-oro-osc) }
+  .semana .abre-s { background:var(--m-tinta); color:#fff } .semana .abre-s b { color:#fff }
+  .semana { margin:6px 0 0 } .semana div { min-height:58px }
+  .semana span { font-size:18px !important }
+  .tres-sem { display:grid; gap:14px; margin:18px 0 10px }
+  .sem-t { font-size:13px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--m-oro-osc); margin:0 !important }
   @media (max-width:520px) { .semana { gap:3px } .semana b { font-size:11px; letter-spacing:0 } .semana span { font-size:10.5px; hyphens:auto } .semana div { padding:8px 1px; min-height:70px } }
 
   /* Armador */
   .armador { background:var(--m-suave); border-radius:22px; padding:22px; border:1px solid rgba(0,113,227,.14) }
-  .campos { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px; align-items:end }
+  .campos { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:16px; align-items:end }
   @media (max-width:760px) { .campos { grid-template-columns:1fr } }
   .campo label, .campo .lab { display:block; font-size:13px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--m-gris); margin:0 0 6px }
   .campo input[type=date] { font:inherit; font-size:17px; width:100%; box-sizing:border-box; padding:10px 12px; border:1px solid var(--m-linea); border-radius:12px; background:#fff; color:var(--m-tinta) }
@@ -159,29 +163,28 @@
 <!-- La regla -->
 <section class="slide" id="regla">
   <p class="num">La regla</p>
-  <h2>Lunes y jueves, a las 6 de la tarde</h2>
+  <h2>3, 3 y 2: los 8 videos en las tres semanas antes de abrir</h2>
   <p class="grande">6:00 <small>p. m.</small></p>
-  <p class="lead">Con los 8 videos que te entregamos subes <b>dos por semana</b>. Así te alcanzan para un mes entero.</p>
+  <p class="lead">La primera semana no se graba. Los 8 videos salen <b>siempre a las 6 de la tarde</b>, día de por medio: tres en la semana 2, tres en la semana 3 y dos en la semana de la apertura.</p>
 
-  <div class="semana" aria-label="Semana tipo">
-    <div class="si"><b>Lun</b><span>Video</span></div>
-    <div><b>Mar</b><span>Contestar</span></div>
-    <div><b>Mié</b><span>Mirar números</span></div>
-    <div class="si"><b>Jue</b><span>Video</span></div>
-    <div><b>Vie</b><span>Contestar</span></div>
-    <div><b>Sáb</b><span>Mirar números</span></div>
-    <div><b>Dom</b><span>Descanso</span></div>
+  <div class="tres-sem">
+    <div><p class="sem-t">Semana 2 · 3 videos</p>
+      <div class="semana"><div class="si"><b>Lun</b><span>1</span></div><div><b>Mar</b></div><div class="si"><b>Mié</b><span>2</span></div><div><b>Jue</b></div><div class="si"><b>Vie</b><span>3</span></div><div><b>Sáb</b></div><div><b>Dom</b></div></div></div>
+    <div><p class="sem-t">Semana 3 · 3 videos</p>
+      <div class="semana"><div class="si"><b>Lun</b><span>4</span></div><div><b>Mar</b></div><div class="si"><b>Mié</b><span>5</span></div><div><b>Jue</b></div><div class="si"><b>Vie</b><span>6</span></div><div><b>Sáb</b></div><div><b>Dom</b></div></div></div>
+    <div><p class="sem-t">Semana 4 · 2 videos y la apertura</p>
+      <div class="semana"><div class="si"><b>Lun</b><span>7</span></div><div><b>Mar</b></div><div><b>Mié</b></div><div class="si"><b>Jue</b><span>8</span></div><div><b>Vie</b></div><div class="abre-s"><b>Sáb</b><span>Abre</span></div><div><b>Dom</b></div></div></div>
   </div>
-  <p class="chico">¿Tienes más videos? Sube tres por semana: <b>lunes, miércoles y viernes</b>. Si puedes, todos los días es lo mejor.</p>
+  <p class="chico">Los días sin video también se trabajan: se contestan los comentarios y, a las 48 horas, se miran los números del último.</p>
 
   <div class="grid g3" style="margin-top:22px">
     <div class="card"><span class="etq">Por qué a las 6</span><h3>La gente sale del trabajo</h3><p>Coge el celular de camino a la casa. Es la hora que mejor nos ha funcionado, y los estudios de TikTok ponen el pico entre las 5 y las 7 p. m. Si no puedes, entre las 6 y las 7:30 p. m.</p></div>
-    <div class="card"><span class="etq">Por qué lunes</span><h3>El día que más rinde</h3><p>Es el único día que todos los estudios dan como bueno, tanto en TikTok como en Instagram. Arrancas la semana con video nuevo.</p></div>
-    <div class="card"><span class="etq">Por qué jueves</span><h3>Antes del fin de semana</h3><p>La gente piensa en lavar la moto el sábado. Además, entre lunes y jueves cada video tiene <b>tres días</b> para moverse antes del siguiente.</p></div>
+    <div class="card"><span class="etq">Por qué día de por medio</span><h3>Cada video respira 48 horas</h3><p>Lunes, miércoles y viernes: un video no tapa al otro y alcanzas a mirar cómo le fue antes de subir el siguiente. El lunes, además, es el día que todos los estudios dan como bueno.</p></div>
+    <div class="card"><span class="etq">Por qué 3, 3 y 2</span><h3>Se empuja cuando ya hay qué mostrar</h3><p>La primera semana no hay grabación. Desde la semana 2 vas a todo ritmo, y el jueves antes de abrir sale «Este sábado abrimos».</p></div>
   </div>
   <div class="grid g2" style="margin-top:14px">
-    <div class="card mal"><span class="etq">No sirve</span><h3>Uno por semana</h3><p>Es lo que peor rinde. En TikTok, pasar de 1 a 2 videos por semana es el salto que más vistas da (Buffer, 11 millones de videos medidos).</p></div>
-    <div class="card mal"><span class="etq">Tampoco</span><h3>Los 8 el mismo día</h3><p>Uno tapa al otro y te quedas sin videos para el resto del mes. Mínimo un día de por medio entre video y video.</p></div>
+    <div class="card mal"><span class="etq">No sirve</span><h3>Uno por semana</h3><p>Es lo que peor rinde. En TikTok, los que suben 2 o más por semana sacan más vistas por video (Buffer, 11 millones de videos medidos).</p></div>
+    <div class="card mal"><span class="etq">Tampoco</span><h3>Los 8 el mismo día</h3><p>Uno tapa al otro y la cuenta se queda quieta el resto del mes. Mínimo un día de por medio entre video y video.</p></div>
   </div>
 </section>
 
@@ -202,13 +205,6 @@
       <div class="campo">
         <label for="fecha" id="fecha-lab">Día de la apertura (sábado)</label>
         <input type="date" id="fecha">
-      </div>
-      <div class="campo">
-        <span class="lab">Videos por semana</span>
-        <div class="seg" role="group" aria-label="Videos por semana">
-          <button type="button" data-ritmo="2" aria-pressed="true">2 · lun y jue</button>
-          <button type="button" data-ritmo="3" aria-pressed="false">3 · lun, mié, vie</button>
-        </div>
       </div>
     </div>
     <p class="aviso" id="aviso"></p>
@@ -238,14 +234,14 @@
   <h2>Primero se prueba, después se repite lo que pegó</h2>
   <p class="lead">Nadie sabe cuál va a pegar. Por eso los primeros cuatro son uno de cada tipo de guion. Con los números se escoge el resto.</p>
   <div class="orden">
-    <div><b>Videos 1 a 4</b>Uno de cada tipo: noticia dramatizada, noticia real, controversial y llamativo.</div>
-    <div class="f2"><b>Videos 5 y 6</b>Más del tipo que mejor retuvo en el segundo 3.</div>
-    <div class="f2"><b>Video 7</b>Cómo reservar o la preventa de la membresía.</div>
-    <div class="f3"><b>Video 8</b>El último antes de abrir: «Este sábado abrimos». Si ya abriste, repite el que más pegó.</div>
+    <div><b>Videos 1 a 4</b>Semana 2 y el lunes de la 3. Uno de cada tipo: noticia dramatizada, noticia real, controversial y llamativo.</div>
+    <div class="f2"><b>Videos 5 y 6</b>Miércoles y viernes de la semana 3. Más del tipo que mejor retuvo en el segundo 3.</div>
+    <div class="f2"><b>Video 7</b>Lunes de la semana 4. Cómo reservar o la preventa de la membresía.</div>
+    <div class="f3"><b>Video 8</b>Jueves antes de abrir: «Este sábado abrimos». Si ya abriste, repite el que más pegó.</div>
   </div>
   <div class="grid g3">
     <div class="card oro-c"><span class="etq">Quincena</span><h3>La membresía, antes del pago</h3><p>Si un video cae el 13 o 14, o entre el 28 y el 30, pon ahí el de la membresía o los precios. El día de pago la plata se va en arriendo y mercado: hay que llegar antes.</p></div>
-    <div class="card"><span class="etq">Festivo</span><h3>Se corre un día</h3><p>Si el lunes es festivo, el video sale el martes a la misma hora. El calendario de arriba ya lo hace solo.</p></div>
+    <div class="card"><span class="etq">Festivo</span><h3>Se corre un día</h3><p>Si un día de video es festivo, sale al día siguiente a la misma hora. El calendario de arriba ya lo hace solo.</p></div>
     <div class="card"><span class="etq">Pauta</span><h3>Solo al que pegó</h3><p>A las 48 horas mira cuál retuvo más. A ese se le mete plata; a los flojos no.</p></div>
   </div>
 </section>
@@ -253,7 +249,7 @@
 <!-- El día de publicar -->
 <section class="slide" id="dia">
   <p class="num">El día de publicar</p>
-  <h2>Lo que haces cada lunes y cada jueves</h2>
+  <h2>Lo que haces cada día de video</h2>
   <ol class="lista">
     <li><b>1</b><span><b>Programa con tiempo.</b> En Instagram, desde Meta Business Suite (hasta 30 días antes). En TikTok, desde TikTok Studio en el computador (hasta 10 días antes).</span></li>
     <li><b>2</b><span><b>Archivo limpio en cada red.</b> No subas a Instagram el video descargado de TikTok con la marca de agua: Instagram lo muestra a menos gente.</span></li>
@@ -269,7 +265,7 @@
   <p class="num">Después de los 8</p>
   <h2>El ritmo no se para</h2>
   <div class="grid g3">
-    <div class="card"><h3>Mínimo dos por semana</h3><p>Lunes y jueves, siempre a las 6. Los videos grabados con el celular también cuentan.</p></div>
+    <div class="card"><h3>Mínimo tres por semana</h3><p>Lunes, miércoles y viernes, siempre a las 6. Los videos grabados con el celular también cuentan.</p></div>
     <div class="card"><h3>Lo ideal: todos los días</h3><p>¿Cada cuánto quieres clientes? Todos los días. Entonces, contenido todos los días.</p></div>
     <div class="card"><h3>Repite lo que pegó</h3><p>El formato que funcionó se vuelve a grabar con otro tema. Ver <a class="link" href="../redes-sociales/#videos">los videos que funcionaron</a>.</p></div>
   </div>
@@ -281,7 +277,7 @@
   <p class="num">De dónde sale</p>
   <h2 style="font-size:clamp(22px,3vw,32px)">Lo que nos ha funcionado y lo que miden los estudios</h2>
   <ul class="fuentes">
-    <li>Nuestra experiencia con los lavaderos asesorados: 6:00 p. m., día de por medio, dos por semana el primer mes.</li>
+    <li>Nuestra experiencia con los lavaderos asesorados: 6:00 p. m., lunes, miércoles y viernes, día de por medio.</li>
     <li>Buffer: cuántas veces publicar en TikTok (2025, 11,4 millones de videos) y la mejor hora en TikTok e Instagram (2026). <a href="https://buffer.com/resources/how-often-should-you-post-on-tiktok/" rel="noopener">buffer.com</a></li>
     <li>Sprout Social: mejores horas en TikTok e Instagram (2026, unos 2.000 millones de interacciones, en hora local). <a href="https://sproutsocial.com/insights/best-times-to-post-on-tiktok/" rel="noopener">sproutsocial.com</a></li>
     <li>Hootsuite: mejores horas en Instagram (2026) y en TikTok (2025). <a href="https://blog.hootsuite.com/best-time-to-post-on-instagram" rel="noopener">hootsuite.com</a></li>
@@ -327,7 +323,7 @@
   var DIAS_LARGO = ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
   var MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
 
-  var estado = { modo:"abrir", ritmo:2 };
+  var estado = { modo:"abrir" };
   var fechaIn = document.getElementById("fecha");
 
   function iso(d) { return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); }
@@ -340,29 +336,23 @@
     return (dia >= 13 && dia <= 15) || (dia >= fin-2 && dia <= fin);
   }
   function esQuincena(d) { var dia = d.getDate(); return dia === 15 || dia === Math.min(30, ultimoDia(d.getFullYear(), d.getMonth())); }
-  function diasRitmo() { return estado.ritmo === 3 ? [1,3,5] : [1,4]; }
+  /* 3, 3 y 2: días desde el lunes de cada semana (0 = lunes) */
+  var PLAN = [[0,2,4],[0,2,4],[0,3]];
+  function lunesDe(d) { return mas(d, -((d.getDay() + 6) % 7)); }
   function correr(d) { var x = new Date(d); while (esFestivo(x) || x.getDay() === 0) x = mas(x, 1); return x; }
 
   function calcular(base) {
-    var set = diasRitmo(), out = [], vistos = {}, d, real, k;
-    if (estado.modo === "abrir") {
-      d = mas(base, -1);
-      for (var i = 0; i < 120 && out.length < N; i++, d = mas(d, -1)) {
-        if (set.indexOf(d.getDay()) < 0) continue;
-        real = correr(d); k = iso(real);
-        if (real >= base || vistos[k]) continue;
-        vistos[k] = 1; out.push({ fecha:real, movido: iso(real) !== iso(d), original:d });
-      }
-      out.sort(function (a, b) { return a.fecha - b.fecha; });
-    } else {
-      d = new Date(base);
-      for (var j = 0; j < 120 && out.length < N; j++, d = mas(d, 1)) {
-        if (set.indexOf(d.getDay()) < 0) continue;
-        real = correr(d); k = iso(real);
-        if (vistos[k]) continue;
-        vistos[k] = 1; out.push({ fecha:real, movido: iso(real) !== iso(d), original:d });
-      }
-    }
+    var out = [], vistos = {}, lunes0;
+    if (estado.modo === "abrir") lunes0 = mas(lunesDe(base), -14);          /* semana 2 = dos semanas antes de la de apertura */
+    else { lunes0 = lunesDe(base); if (iso(lunes0) !== iso(base)) lunes0 = mas(lunes0, 7); } /* arranca el lunes siguiente */
+    PLAN.forEach(function (dias, w) {
+      dias.forEach(function (off) {
+        var d = mas(lunes0, w * 7 + off), real = correr(d);
+        while (vistos[iso(real)]) real = correr(mas(real, 1));
+        if (estado.modo === "abrir" && real >= base) return;
+        vistos[iso(real)] = 1; out.push({ fecha:real, movido: iso(real) !== iso(d), original:d, semana:w + 2 });
+      });
+    });
     return out;
   }
 
@@ -389,8 +379,8 @@
     var pubs = calcular(base); ultimo = pubs;
     if (!pubs.length) return;
     explica.textContent = estado.modo === "abrir"
-      ? "Los 8 videos salen en las " + (estado.ritmo === 3 ? "3" : "4") + " semanas antes de abrir. El primero va el " + fechaLarga(pubs[0].fecha) + "."
-      : "Del " + fechaLarga(pubs[0].fecha) + " al " + fechaLarga(pubs[pubs.length-1].fecha) + ".";
+      ? "Tres videos en la semana 2, tres en la 3 y dos en la semana de la apertura. El primero va el " + fechaLarga(pubs[0].fecha) + "."
+      : "Arranca el lunes " + pubs[0].fecha.getDate() + " de " + MESES[pubs[0].fecha.getMonth()] + ": tres, tres y dos. El último va el " + fechaLarga(pubs[pubs.length-1].fecha) + ".";
 
     /* Meses */
     var mapa = {}; pubs.forEach(function (p, i) { mapa[iso(p.fecha)] = i; });
@@ -422,7 +412,7 @@
       var extra = "";
       if (p.movido) extra = '<span class="extra r">' + FESTIVOS[iso(p.original)] + " el " + DIAS_LARGO[p.original.getDay()] + ": se corre al " + DIAS_LARGO[p.fecha.getDay()] + "</span>";
       else if (antesDeQuincena(p.fecha) && i >= 4) extra = '<span class="extra">Antes de la quincena: buen día para el de la membresía</span>';
-      return '<li><span class="nro">' + (i+1) + '</span><div><div class="fecha">' + cap(fechaLarga(p.fecha)) + ' · 6:00 p. m.</div><div class="que">' + queVa(i) + "</div>" + extra +
+      return '<li><span class="nro">' + (i+1) + '</span><div><div class="fecha">' + cap(fechaLarga(p.fecha)) + ' · 6:00 p. m.</div><div class="que">Semana ' + p.semana + ' · ' + queVa(i) + "</div>" + extra +
         '</div><a href="' + gcal(p, i) + '" target="_blank" rel="noopener">Google Calendar →</a></li>';
     }).join("");
   }
@@ -455,9 +445,6 @@
       else fechaIn.value = iso(sabadoPorDefecto());
       pintar();
     });
-  });
-  document.querySelectorAll("[data-ritmo]").forEach(function (b) {
-    b.addEventListener("click", function () { estado.ritmo = +b.getAttribute("data-ritmo"); marcar("ritmo", estado.ritmo); pintar(); });
   });
   fechaIn.addEventListener("change", pintar);
   document.getElementById("ics").addEventListener("click", ics);
