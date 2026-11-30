@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calendario de contenido Mónaco</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Qué día y a qué hora se sube cada uno de los 8 videos. Pon tu fecha y sale tu calendario.">
+<link rel="stylesheet" href="../assets/mapa.css">
+<script src="../assets/ruta.js" defer></script>
+<style>
+  /* Estilo Mónaco: blanco tipo Apple, Helvetica Neue, #f5f5f7 y dorado #c0a44d */
+  :root {
+    --m-tinta:#1d1d1f; --m-tinta-2:#424245; --m-gris:#86868b; --m-suave:#f5f5f7;
+    --m-linea:#e5e5ea; --m-oro:#c0a44d; --m-oro-osc:#8a7330; --m-oro-suave:#f8f3e4;
+    --m-azul:#0071e3; --m-azul-suave:#eaf3fd;
+    --m-rojo:#b3261e; --m-rojo-suave:#fbeceb; --m-verde:#1d7a46; --m-verde-suave:#eaf5ee;
+    --m-font:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
+    color-scheme: light;
+  }
+  html, body { background:#ffffff; color:var(--m-tinta); font-family:var(--m-font) }
+  body { margin:0; font-size:17px; line-height:1.45; letter-spacing:-0.01em }
+  .rm-barra { display:none !important }
+
+  .barra-top { position:sticky; top:0; z-index:20; display:flex; align-items:center; gap:12px;
+    padding:10px max(16px, env(safe-area-inset-left,0px)); background:rgba(255,255,255,.92);
+    backdrop-filter:saturate(180%) blur(12px); -webkit-backdrop-filter:saturate(180%) blur(12px);
+    border-bottom:1px solid var(--m-linea); font-size:14px }
+  .barra-top a { color:var(--m-tinta); text-decoration:none; font-weight:600 }
+  .pestanas { display:flex; background:var(--m-suave); border-radius:980px; padding:3px; margin:0 auto }
+  .pestanas a { padding:6px 16px; border-radius:980px; color:var(--m-tinta-2) !important; font-weight:600; white-space:nowrap }
+  .pestanas a[aria-current="page"] { background:#fff; color:var(--m-tinta) !important; box-shadow:0 1px 3px rgba(0,0,0,.12) }
+  .barra-top .relleno { width:52px }
+  @media (max-width:560px) { .barra-top { gap:6px } .barra-top .relleno { display:none } .pestanas a { padding:6px 9px; font-size:13px } .barra-top .txt-mapa { display:none } }
+
+  .slide { min-width:0; box-sizing:border-box; padding:48px max(16px, env(safe-area-inset-left,0px)) 56px;
+    border-bottom:1px solid var(--m-linea); max-width:1080px; margin:0 auto; scroll-margin-top:52px }
+  .slide .num { font-size:12px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--m-oro-osc); margin:0 0 10px }
+  .slide h1, .slide h2 { border:0; padding:0; font-weight:800; letter-spacing:-0.025em; text-wrap:balance; color:var(--m-tinta) }
+  .slide h1 { font-size:clamp(34px, 6.2vw, 68px); line-height:1.03; margin:0 0 18px }
+  .slide h2 { font-size:clamp(28px, 4.4vw, 50px); line-height:1.06; margin:0 0 18px }
+  .slide h3 { font-size:clamp(18px, 1.9vw, 22px); font-weight:800; margin:0 0 6px; letter-spacing:-0.01em }
+  .slide p { margin:0 0 12px }
+  .slide .lead { font-size:clamp(19px, 2.2vw, 26px); line-height:1.3; color:var(--m-tinta-2); max-width:34em; margin:0 0 24px }
+  .chico { font-size:14px; color:var(--m-gris) }
+  a.link { color:var(--m-oro-osc); font-weight:700 }
+
+  .grid { display:grid; gap:14px }
+  .g2 { grid-template-columns:repeat(2, minmax(0,1fr)) }
+  .g3 { grid-template-columns:repeat(3, minmax(0,1fr)) }
+  .g4 { grid-template-columns:repeat(4, minmax(0,1fr)) }
+  @media (max-width:760px) { .g2,.g3,.g4 { grid-template-columns:1fr } }
+  .card { background:var(--m-suave); border-radius:18px; padding:20px 20px 16px; border:1px solid rgba(0,113,227,.14) }
+  .card p:last-child { margin-bottom:0 }
+  .card.oro-c { background:var(--m-oro-suave) }
+  .card.mal { background:var(--m-rojo-suave) }
+  .card .etq { display:inline-block; font-size:12px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; margin:0 0 8px; color:var(--m-oro-osc) }
+  .card.mal .etq { color:var(--m-rojo) }
+
+  .grande { font-size:clamp(44px, 8vw, 96px); font-weight:800; letter-spacing:-0.04em; line-height:1; margin:0 0 8px }
+  .grande small { font-size:.42em; letter-spacing:-0.01em }
+
+  /* Semana tipo */
+  .semana { display:grid; grid-template-columns:repeat(7, minmax(0,1fr)); gap:6px; margin:18px 0 8px }
+  .semana div { min-width:0; overflow-wrap:anywhere; border-radius:14px; padding:12px 6px; text-align:center; background:var(--m-suave); min-height:84px }
+  .semana b { display:block; font-size:13px; letter-spacing:.06em; text-transform:uppercase; color:var(--m-gris) }
+  .semana span { display:block; margin-top:8px; font-size:14px; font-weight:700 }
+  .semana .si { background:var(--m-oro); color:#fff } .semana .si b { color:#fff }
+  .semana .med { background:var(--m-oro-suave) } .semana .med b { color:var(--m-oro-osc) }
+  @media (max-width:520px) { .semana { gap:3px } .semana b { font-size:11px; letter-spacing:0 } .semana span { font-size:10.5px; hyphens:auto } .semana div { padding:8px 1px; min-height:70px } }
+
+  /* Armador */
+  .armador { background:var(--m-suave); border-radius:22px; padding:22px; border:1px solid rgba(0,113,227,.14) }
+  .campos { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px; align-items:end }
+  @media (max-width:760px) { .campos { grid-template-columns:1fr } }
+  .campo label, .campo .lab { display:block; font-size:13px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--m-gris); margin:0 0 6px }
+  .campo input[type=date] { font:inherit; font-size:17px; width:100%; box-sizing:border-box; padding:10px 12px; border:1px solid var(--m-linea); border-radius:12px; background:#fff; color:var(--m-tinta) }
+  .seg { display:flex; background:#fff; border:1px solid var(--m-linea); border-radius:980px; padding:3px }
+  .seg button { flex:1; min-width:0; font:inherit; font-size:14px; font-weight:700; border:0; background:none; color:var(--m-tinta-2); padding:8px 8px; border-radius:980px; cursor:pointer; line-height:1.2 }
+  .seg button[aria-pressed="true"] { background:var(--m-tinta); color:#fff }
+  .aviso { font-size:14px; color:var(--m-rojo); margin:10px 0 0 !important; min-height:1em }
+
+  .botones { display:flex; flex-wrap:wrap; gap:10px; margin:18px 0 0 }
+  .btn { font:inherit; font-size:15px; font-weight:700; border:0; border-radius:980px; padding:11px 18px; cursor:pointer; text-decoration:none; display:inline-block }
+  .btn.oro { background:var(--m-oro); color:#fff } .btn.oro:hover { background:var(--m-oro-osc) }
+  .btn.claro { background:#fff; color:var(--m-tinta); border:1px solid var(--m-linea) }
+
+  /* Meses */
+  .meses { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap:18px; margin:22px 0 0 }
+  .mes { background:#fff; border-radius:18px; padding:14px; border:1px solid rgba(0,113,227,.18) }
+  .mes h3 { font-size:17px !important; margin:0 0 10px !important; text-transform:capitalize }
+  .dias { display:grid; grid-template-columns:repeat(7, minmax(0,1fr)); gap:3px }
+  .dias .cab { font-size:11px; font-weight:800; color:var(--m-gris); text-align:center; padding:2px 0 4px }
+  .dia { position:relative; min-width:0; overflow:hidden; min-height:46px; border-radius:9px; padding:4px; font-size:13px; font-variant-numeric:tabular-nums; color:var(--m-tinta-2); background:var(--m-suave) }
+  .dia.vacio { background:none }
+  .dia .n { font-weight:700 }
+  .dia .tag { display:block; margin-top:2px; font-size:10.5px; line-height:1.15; font-weight:700 }
+  .dia.pub { background:var(--m-oro); color:#fff }
+  .dia.abre { background:var(--m-tinta); color:#fff }
+  .dia.fest .tag { color:var(--m-rojo) }
+  .dia.quin::after { content:"$"; position:absolute; top:3px; right:5px; font-size:11px; font-weight:800; color:var(--m-verde) }
+  .dia.pub.quin::after, .dia.abre.quin::after { color:#fff }
+  .leyenda { display:flex; flex-wrap:wrap; gap:8px 18px; font-size:13px; color:var(--m-gris); margin:12px 0 0 }
+  .leyenda i { display:inline-block; width:12px; height:12px; border-radius:4px; vertical-align:-1px; margin-right:5px }
+
+  /* Lista de publicaciones */
+  .lista-pub { display:grid; gap:10px; margin:22px 0 0; padding:0; list-style:none }
+  .lista-pub li { display:grid; grid-template-columns:52px minmax(0,1fr) auto; min-width:0; gap:14px; align-items:center; background:#fff;
+    border:1px solid rgba(0,113,227,.18); border-radius:16px; padding:12px 14px }
+  .lista-pub .nro { width:44px; height:44px; border-radius:50%; background:var(--m-oro); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:18px }
+  .lista-pub .fecha { font-weight:800; font-size:17px }
+  .lista-pub .que { font-size:15px; color:var(--m-tinta-2) }
+  .lista-pub .extra { font-size:13px; color:var(--m-verde); font-weight:700 }
+  .lista-pub .extra.r { color:var(--m-rojo) }
+  .lista-pub a { font-size:13px; font-weight:700; color:var(--m-azul); text-decoration:none; white-space:nowrap }
+  @media (max-width:560px) { .lista-pub li { grid-template-columns:44px minmax(0,1fr) } .lista-pub li a { grid-column:2 } .lista-pub .nro { width:38px; height:38px; font-size:16px } }
+
+  ol.lista { margin:0; padding:0; list-style:none; display:grid; gap:10px }
+  .lista li { display:grid; grid-template-columns:34px 1fr; gap:10px; align-items:start; font-size:clamp(17px,1.8vw,19px) }
+  .lista li > b { display:flex; align-items:center; justify-content:center; width:28px; height:28px; border-radius:50%; background:var(--m-oro); color:#fff; font-size:14px; margin-top:1px }
+
+  .orden { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:8px; margin:6px 0 14px }
+  .orden div { border-radius:14px; padding:14px 12px; background:var(--m-suave); border:1px solid rgba(0,113,227,.14) }
+  .orden div b { display:block; font-size:13px; color:var(--m-oro-osc); letter-spacing:.06em; text-transform:uppercase; margin:0 0 4px }
+  .orden .f2 { background:var(--m-oro-suave) } .orden .f3 { background:var(--m-tinta); color:#fff } .orden .f3 b { color:var(--m-oro) }
+  @media (max-width:760px) { .orden { grid-template-columns:1fr 1fr } }
+
+  .fuentes { font-size:14px; color:var(--m-gris); padding-left:18px } .fuentes li { margin:0 0 6px } .fuentes a { color:var(--m-tinta-2) }
+  .pie-deck { max-width:1080px; margin:0 auto; padding:24px max(16px, env(safe-area-inset-left,0px)) 48px; color:var(--m-gris); font-size:14px }
+
+  @media print {
+    .barra-top, .botones, .armador .campos, .no-imprimir { display:none !important }
+    .slide { padding:16px 0; border:0 } .slide:not(#armar) { display:none } .lista-pub a { display:none }
+  }
+</style>
+</head>
+<body data-tarea="calendario-contenido">
+
+<header class="barra-top">
+  <a href="../" aria-label="Volver al mapa">←<span class="txt-mapa"> Mapa</span></a>
+  <nav class="pestanas" aria-label="Guías de redes">
+    <a href="../redes-sociales/">Contenido</a>
+    <a href="./" aria-current="page">Calendario</a>
+    <a href="../mensajes-redes/">Mensajes</a>
+  </nav>
+  <span class="relleno"></span>
+</header>
+
+<main>
+
+<!-- Portada -->
+<section class="slide">
+  <p class="num">Paso 4 · Conseguir clientes</p>
+  <h1>Calendario de contenido</h1>
+  <p class="lead">Qué día y a qué hora se sube cada uno de los 8 videos. Pon tu fecha y te sale tu calendario, listo para guardarlo en el celular.</p>
+  <p><a class="btn oro" href="#armar">Armar mi calendario ↓</a></p>
+</section>
+
+<!-- La regla -->
+<section class="slide" id="regla">
+  <p class="num">La regla</p>
+  <h2>Lunes y jueves, a las 6 de la tarde</h2>
+  <p class="grande">6:00 <small>p. m.</small></p>
+  <p class="lead">Con los 8 videos que te entregamos subes <b>dos por semana</b>. Así te alcanzan para un mes entero.</p>
+
+  <div class="semana" aria-label="Semana tipo">
+    <div class="si"><b>Lun</b><span>Video</span></div>
+    <div><b>Mar</b><span>Contestar</span></div>
+    <div><b>Mié</b><span>Mirar números</span></div>
+    <div class="si"><b>Jue</b><span>Video</span></div>
+    <div><b>Vie</b><span>Contestar</span></div>
+    <div><b>Sáb</b><span>Mirar números</span></div>
+    <div><b>Dom</b><span>Descanso</span></div>
+  </div>
+  <p class="chico">¿Tienes más videos? Sube tres por semana: <b>lunes, miércoles y viernes</b>. Si puedes, todos los días es lo mejor.</p>
+
+  <div class="grid g3" style="margin-top:22px">
+    <div class="card"><span class="etq">Por qué a las 6</span><h3>La gente sale del trabajo</h3><p>Coge el celular de camino a la casa. Es la hora que mejor nos ha funcionado, y los estudios de TikTok ponen el pico entre las 5 y las 7 p. m. Si no puedes, entre las 6 y las 7:30 p. m.</p></div>
+    <div class="card"><span class="etq">Por qué lunes</span><h3>El día que más rinde</h3><p>Es el único día que todos los estudios dan como bueno, tanto en TikTok como en Instagram. Arrancas la semana con video nuevo.</p></div>
+    <div class="card"><span class="etq">Por qué jueves</span><h3>Antes del fin de semana</h3><p>La gente piensa en lavar la moto el sábado. Además, entre lunes y jueves cada video tiene <b>tres días</b> para moverse antes del siguiente.</p></div>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card mal"><span class="etq">No sirve</span><h3>Uno por semana</h3><p>Es lo que peor rinde. En TikTok, pasar de 1 a 2 videos por semana es el salto que más vistas da (Buffer, 11 millones de videos medidos).</p></div>
+    <div class="card mal"><span class="etq">Tampoco</span><h3>Los 8 el mismo día</h3><p>Uno tapa al otro y te quedas sin videos para el resto del mes. Mínimo un día de por medio entre video y video.</p></div>
+  </div>
+</section>
+
+<!-- Armador -->
+<section class="slide" id="armar">
+  <p class="num">Tu calendario</p>
+  <h2>Pon tu fecha y sale tu calendario</h2>
+
+  <div class="armador">
+    <div class="campos">
+      <div class="campo">
+        <span class="lab">¿Ya abriste?</span>
+        <div class="seg" role="group" aria-label="Situación">
+          <button type="button" data-modo="abrir" aria-pressed="true">Voy a abrir</button>
+          <button type="button" data-modo="abierto" aria-pressed="false">Ya abrí</button>
+        </div>
+      </div>
+      <div class="campo">
+        <label for="fecha" id="fecha-lab">Día de la apertura (sábado)</label>
+        <input type="date" id="fecha">
+      </div>
+      <div class="campo">
+        <span class="lab">Videos por semana</span>
+        <div class="seg" role="group" aria-label="Videos por semana">
+          <button type="button" data-ritmo="2" aria-pressed="true">2 · lun y jue</button>
+          <button type="button" data-ritmo="3" aria-pressed="false">3 · lun, mié, vie</button>
+        </div>
+      </div>
+    </div>
+    <p class="aviso" id="aviso"></p>
+    <p class="chico" id="explica" style="margin:6px 0 0"></p>
+  </div>
+
+  <div class="meses" id="meses"></div>
+  <div class="leyenda">
+    <span><i style="background:var(--m-oro)"></i>Subir video a las 6:00 p. m.</span>
+    <span><i style="background:var(--m-tinta)"></i>Apertura</span>
+    <span><i style="background:var(--m-rojo-suave);border:1px solid var(--m-rojo)"></i>Festivo (el video se corre al día siguiente)</span>
+    <span><b style="color:var(--m-verde)">$</b> Quincena</span>
+  </div>
+
+  <ol class="lista-pub" id="lista"></ol>
+
+  <div class="botones">
+    <button class="btn oro" id="ics" type="button">Guardar los 8 en mi calendario</button>
+    <button class="btn claro" type="button" onclick="window.print()">Imprimir</button>
+  </div>
+  <p class="chico" style="margin-top:10px">En iPhone, «Guardar» los mete al calendario con aviso 15 minutos antes. En Android, toca «Google Calendar» en cada video.</p>
+</section>
+
+<!-- Qué video va -->
+<section class="slide" id="orden">
+  <p class="num">Qué video va en cada fecha</p>
+  <h2>Primero se prueba, después se repite lo que pegó</h2>
+  <p class="lead">Nadie sabe cuál va a pegar. Por eso los primeros cuatro son uno de cada tipo de guion. Con los números se escoge el resto.</p>
+  <div class="orden">
+    <div><b>Videos 1 a 4</b>Uno de cada tipo: noticia dramatizada, noticia real, controversial y llamativo.</div>
+    <div class="f2"><b>Videos 5 y 6</b>Más del tipo que mejor retuvo en el segundo 3.</div>
+    <div class="f2"><b>Video 7</b>Cómo reservar o la preventa de la membresía.</div>
+    <div class="f3"><b>Video 8</b>El último antes de abrir: «Este sábado abrimos». Si ya abriste, repite el que más pegó.</div>
+  </div>
+  <div class="grid g3">
+    <div class="card oro-c"><span class="etq">Quincena</span><h3>La membresía, antes del pago</h3><p>Si un video cae el 13 o 14, o entre el 28 y el 30, pon ahí el de la membresía o los precios. El día de pago la plata se va en arriendo y mercado: hay que llegar antes.</p></div>
+    <div class="card"><span class="etq">Festivo</span><h3>Se corre un día</h3><p>Si el lunes es festivo, el video sale el martes a la misma hora. El calendario de arriba ya lo hace solo.</p></div>
+    <div class="card"><span class="etq">Pauta</span><h3>Solo al que pegó</h3><p>A las 48 horas mira cuál retuvo más. A ese se le mete plata; a los flojos no.</p></div>
+  </div>
+</section>
+
+<!-- El día de publicar -->
+<section class="slide" id="dia">
+  <p class="num">El día de publicar</p>
+  <h2>Lo que haces cada lunes y cada jueves</h2>
+  <ol class="lista">
+    <li><b>1</b><span><b>Programa con tiempo.</b> En Instagram, desde Meta Business Suite (hasta 30 días antes). En TikTok, desde TikTok Studio en el computador (hasta 10 días antes).</span></li>
+    <li><b>2</b><span><b>Archivo limpio en cada red.</b> No subas a Instagram el video descargado de TikTok con la marca de agua: Instagram lo muestra a menos gente.</span></li>
+    <li><b>3</b><span><b>Instagram y TikTok</b>, desde la cuenta del dueño, con la descripción del <a class="link" href="../descripcion-videos/">generador</a> y la ubicación etiquetada.</span></li>
+    <li><b>4</b><span><b>De 6:00 a 7:00 p. m., con el celular en la mano.</b> Cada comentario se contesta en menos de un minuto. Las respuestas están en <a class="link" href="../mensajes-redes/">Mensajes</a>.</span></li>
+    <li><b>5</b><span><b>A las 48 horas, los números:</b> vistas, retención al segundo 3 y comentarios con la palabra. Ese dato escoge los videos 5 y 6.</span></li>
+  </ol>
+  <p class="chico" style="margin-top:16px">Después de 4 semanas, mira en Instagram (Estadísticas → Seguidores) y en TikTok Studio a qué hora se conectan <i>tus</i> seguidores. Si es otra, se ajusta.</p>
+</section>
+
+<!-- Después -->
+<section class="slide" id="despues">
+  <p class="num">Después de los 8</p>
+  <h2>El ritmo no se para</h2>
+  <div class="grid g3">
+    <div class="card"><h3>Mínimo dos por semana</h3><p>Lunes y jueves, siempre a las 6. Los videos grabados con el celular también cuentan.</p></div>
+    <div class="card"><h3>Lo ideal: todos los días</h3><p>¿Cada cuánto quieres clientes? Todos los días. Entonces, contenido todos los días.</p></div>
+    <div class="card"><h3>Repite lo que pegó</h3><p>El formato que funcionó se vuelve a grabar con otro tema. Ver <a class="link" href="../redes-sociales/#videos">los videos que funcionaron</a>.</p></div>
+  </div>
+  <div id="ruta-cierre" style="margin-top:28px"></div>
+</section>
+
+<!-- Fuentes -->
+<section class="slide no-imprimir" id="fuentes">
+  <p class="num">De dónde sale</p>
+  <h2 style="font-size:clamp(22px,3vw,32px)">Lo que nos ha funcionado y lo que miden los estudios</h2>
+  <ul class="fuentes">
+    <li>Nuestra experiencia con los lavaderos asesorados: 6:00 p. m., día de por medio, dos por semana el primer mes.</li>
+    <li>Buffer: cuántas veces publicar en TikTok (2025, 11,4 millones de videos) y la mejor hora en TikTok e Instagram (2026). <a href="https://buffer.com/resources/how-often-should-you-post-on-tiktok/" rel="noopener">buffer.com</a></li>
+    <li>Sprout Social: mejores horas en TikTok e Instagram (2026, unos 2.000 millones de interacciones, en hora local). <a href="https://sproutsocial.com/insights/best-times-to-post-on-tiktok/" rel="noopener">sproutsocial.com</a></li>
+    <li>Hootsuite: mejores horas en Instagram (2026) y en TikTok (2025). <a href="https://blog.hootsuite.com/best-time-to-post-on-instagram" rel="noopener">hootsuite.com</a></li>
+    <li>Metricool: mejores horas en TikTok, con pico de 5 a 7 p. m. (2026). <a href="https://metricool.com/es/mejores-horas-publicar-tiktok/" rel="noopener">metricool.com</a></li>
+    <li>Instagram: los Reels con marca de agua de otra app salen menos en recomendaciones.</li>
+    <li>Ningún estudio tiene horas medidas solo en Colombia. Por eso, a las 4 semanas mandan los números de tu propia cuenta.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer class="pie-deck">
+  <p>Mónaco · Moto Detailing · Calendario de contenido · v1 · noviembre de 2026</p>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  /* Festivos de Colombia (Ley Emiliani). Agregar el año siguiente cuando haga falta. */
+  var FESTIVOS = {
+    "2026-01-01":"Año Nuevo","2026-01-12":"Reyes","2026-03-23":"San José","2026-04-02":"Jueves Santo","2026-04-03":"Viernes Santo",
+    "2026-05-01":"Día del Trabajo","2026-05-18":"Ascensión","2026-06-08":"Corpus Christi","2026-06-15":"Sagrado Corazón",
+    "2026-06-29":"San Pedro","2026-07-20":"Independencia","2026-08-07":"Batalla de Boyacá","2026-08-17":"Asunción",
+    "2026-10-12":"Día de la Raza","2026-11-02":"Todos los Santos","2026-11-16":"Indep. de Cartagena","2026-12-08":"Inmaculada","2026-12-25":"Navidad",
+    "2027-01-01":"Año Nuevo","2027-01-11":"Reyes","2027-03-22":"San José","2027-03-25":"Jueves Santo","2027-03-26":"Viernes Santo",
+    "2027-05-01":"Día del Trabajo","2027-05-10":"Ascensión","2027-05-31":"Corpus Christi","2027-06-07":"Sagrado Corazón",
+    "2027-07-05":"San Pedro","2027-07-20":"Independencia","2027-08-07":"Batalla de Boyacá","2027-08-16":"Asunción",
+    "2027-10-18":"Día de la Raza","2027-11-01":"Todos los Santos","2027-11-15":"Indep. de Cartagena","2027-12-08":"Inmaculada","2027-12-25":"Navidad"
+  };
+  var QUE = [
+    "Prueba 1: noticia dramatizada",
+    "Prueba 2: noticia real o tema del momento",
+    "Prueba 3: controversial",
+    "Prueba 4: llamativo",
+    "Más del tipo que mejor retuvo",
+    "Más del tipo que mejor retuvo",
+    "Cómo reservar o la preventa",
+    "«Este sábado abrimos»"
+  ];
+  var QUE_ABIERTO_8 = "Repite el que más pegó";
+  var N = 8;
+  var DIAS_CORTO = ["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"];
+  var DIAS_LARGO = ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+  var MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+
+  var estado = { modo:"abrir", ritmo:2 };
+  var fechaIn = document.getElementById("fecha");
+
+  function iso(d) { return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); }
+  function deIso(s) { var p = s.split("-"); return new Date(+p[0], +p[1]-1, +p[2], 12); }
+  function mas(d, n) { var x = new Date(d); x.setDate(x.getDate()+n); return x; }
+  function esFestivo(d) { return !!FESTIVOS[iso(d)]; }
+  function ultimoDia(y, m) { return new Date(y, m+1, 0).getDate(); }
+  function antesDeQuincena(d) {
+    var dia = d.getDate(), fin = Math.min(30, ultimoDia(d.getFullYear(), d.getMonth()));
+    return (dia >= 13 && dia <= 15) || (dia >= fin-2 && dia <= fin);
+  }
+  function esQuincena(d) { var dia = d.getDate(); return dia === 15 || dia === Math.min(30, ultimoDia(d.getFullYear(), d.getMonth())); }
+  function diasRitmo() { return estado.ritmo === 3 ? [1,3,5] : [1,4]; }
+  function correr(d) { var x = new Date(d); while (esFestivo(x) || x.getDay() === 0) x = mas(x, 1); return x; }
+
+  function calcular(base) {
+    var set = diasRitmo(), out = [], vistos = {}, d, real, k;
+    if (estado.modo === "abrir") {
+      d = mas(base, -1);
+      for (var i = 0; i < 120 && out.length < N; i++, d = mas(d, -1)) {
+        if (set.indexOf(d.getDay()) < 0) continue;
+        real = correr(d); k = iso(real);
+        if (real >= base || vistos[k]) continue;
+        vistos[k] = 1; out.push({ fecha:real, movido: iso(real) !== iso(d), original:d });
+      }
+      out.sort(function (a, b) { return a.fecha - b.fecha; });
+    } else {
+      d = new Date(base);
+      for (var j = 0; j < 120 && out.length < N; j++, d = mas(d, 1)) {
+        if (set.indexOf(d.getDay()) < 0) continue;
+        real = correr(d); k = iso(real);
+        if (vistos[k]) continue;
+        vistos[k] = 1; out.push({ fecha:real, movido: iso(real) !== iso(d), original:d });
+      }
+    }
+    return out;
+  }
+
+  function queVa(i) { return (estado.modo === "abierto" && i === 7) ? QUE_ABIERTO_8 : QUE[i]; }
+  function cap(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
+  function fechaLarga(d) { return DIAS_LARGO[d.getDay()] + " " + d.getDate() + " de " + MESES[d.getMonth()]; }
+  function utc(d, h, m) { return d.getFullYear() + String(d.getMonth()+1).padStart(2,"0") + String(d.getDate()).padStart(2,"0") + "T" + String(h).padStart(2,"0") + String(m).padStart(2,"0") + "00Z"; }
+  var DETALLE = "Subir a Instagram y TikTok a las 6:00 p. m. (archivo limpio, sin marca de TikTok). Descripción del generador y ubicación. Contestar cada comentario en menos de un minuto. A las 48 h: vistas, retención al segundo 3 y comentarios. Guía: https://monaco-principal.github.io/manuales/calendario-contenido/";
+
+  function gcal(p, i) {
+    var t = "Subir video " + (i+1) + " · " + queVa(i);
+    return "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(t) +
+      "&dates=" + utc(p.fecha, 23, 0) + "/" + utc(p.fecha, 23, 30) + "&details=" + encodeURIComponent(DETALLE);
+  }
+
+  var ultimo = [];
+
+  function pintar() {
+    var aviso = document.getElementById("aviso"), explica = document.getElementById("explica");
+    aviso.textContent = "";
+    if (!fechaIn.value) { return; }
+    var base = deIso(fechaIn.value);
+    if (estado.modo === "abrir" && base.getDay() !== 6) aviso.textContent = "Ojo: esa fecha cae " + DIAS_LARGO[base.getDay()] + ". Recomendamos abrir un sábado.";
+    var pubs = calcular(base); ultimo = pubs;
+    if (!pubs.length) return;
+    explica.textContent = estado.modo === "abrir"
+      ? "Los 8 videos salen en las " + (estado.ritmo === 3 ? "3" : "4") + " semanas antes de abrir. El primero va el " + fechaLarga(pubs[0].fecha) + "."
+      : "Del " + fechaLarga(pubs[0].fecha) + " al " + fechaLarga(pubs[pubs.length-1].fecha) + ".";
+
+    /* Meses */
+    var mapa = {}; pubs.forEach(function (p, i) { mapa[iso(p.fecha)] = i; });
+    var abreK = estado.modo === "abrir" ? iso(base) : null;
+    var ini = new Date(pubs[0].fecha.getFullYear(), pubs[0].fecha.getMonth(), 1, 12);
+    var finD = estado.modo === "abrir" ? base : pubs[pubs.length-1].fecha;
+    var fin = new Date(finD.getFullYear(), finD.getMonth(), 1, 12);
+    var html = "";
+    for (var m = new Date(ini); m <= fin; m = new Date(m.getFullYear(), m.getMonth()+1, 1, 12)) {
+      html += '<div class="mes"><h3>' + MESES[m.getMonth()] + " " + m.getFullYear() + '</h3><div class="dias">';
+      ["L","M","M","J","V","S","D"].forEach(function (c) { html += '<div class="cab">' + c + "</div>"; });
+      var hueco = (m.getDay() + 6) % 7;
+      for (var h = 0; h < hueco; h++) html += '<div class="dia vacio"></div>';
+      var total = ultimoDia(m.getFullYear(), m.getMonth());
+      for (var dd = 1; dd <= total; dd++) {
+        var dia = new Date(m.getFullYear(), m.getMonth(), dd, 12), k = iso(dia), cls = "dia", tag = "";
+        if (k in mapa) { cls += " pub"; tag = "Video " + (mapa[k]+1); }
+        else if (k === abreK) { cls += " abre"; tag = "Apertura"; }
+        else if (esFestivo(dia)) { cls += " fest"; tag = "Festivo"; }
+        if (esQuincena(dia)) cls += " quin";
+        html += '<div class="' + cls + '" title="' + (FESTIVOS[k] || "") + '"><span class="n">' + dd + "</span>" + (tag ? '<span class="tag">' + tag + "</span>" : "") + "</div>";
+      }
+      html += "</div></div>";
+    }
+    document.getElementById("meses").innerHTML = html;
+
+    /* Lista */
+    document.getElementById("lista").innerHTML = pubs.map(function (p, i) {
+      var extra = "";
+      if (p.movido) extra = '<span class="extra r">' + FESTIVOS[iso(p.original)] + " el " + DIAS_LARGO[p.original.getDay()] + ": se corre al " + DIAS_LARGO[p.fecha.getDay()] + "</span>";
+      else if (antesDeQuincena(p.fecha) && i >= 4) extra = '<span class="extra">Antes de la quincena: buen día para el de la membresía</span>';
+      return '<li><span class="nro">' + (i+1) + '</span><div><div class="fecha">' + cap(fechaLarga(p.fecha)) + ' · 6:00 p. m.</div><div class="que">' + queVa(i) + "</div>" + extra +
+        '</div><a href="' + gcal(p, i) + '" target="_blank" rel="noopener">Google Calendar →</a></li>';
+    }).join("");
+  }
+
+  function ics() {
+    if (!ultimo.length) return;
+    var esc = function (s) { return s.replace(/\\/g, "\\\\").replace(/,/g, "\\,").replace(/;/g, "\\;"); };
+    var L = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Monaco//Calendario de contenido//ES","CALSCALE:GREGORIAN","METHOD:PUBLISH"];
+    var sello = utc(new Date(), new Date().getUTCHours(), 0);
+    ultimo.forEach(function (p, i) {
+      L.push("BEGIN:VEVENT", "UID:monaco-video-" + iso(p.fecha) + "-" + (i+1) + "@monaco-principal.github.io", "DTSTAMP:" + sello,
+        "DTSTART:" + utc(p.fecha, 23, 0), "DTEND:" + utc(p.fecha, 23, 30),
+        "SUMMARY:" + esc("Subir video " + (i+1) + " · " + queVa(i)), "DESCRIPTION:" + esc(DETALLE),
+        "BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:Subir video a las 6","TRIGGER:-PT15M","END:VALARM","END:VEVENT");
+    });
+    L.push("END:VCALENDAR");
+    var blob = new Blob([L.join("\r\n")], { type:"text/calendar;charset=utf-8" });
+    var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "calendario-videos-monaco.ics";
+    document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+
+  function marcar(attr, val) {
+    document.querySelectorAll("[data-" + attr + "]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-" + attr) === String(val))); });
+  }
+  document.querySelectorAll("[data-modo]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      estado.modo = b.getAttribute("data-modo"); marcar("modo", estado.modo);
+      document.getElementById("fecha-lab").textContent = estado.modo === "abrir" ? "Día de la apertura (sábado)" : "Desde qué día empiezo";
+      if (estado.modo === "abierto") fechaIn.value = iso(new Date());
+      else fechaIn.value = iso(sabadoPorDefecto());
+      pintar();
+    });
+  });
+  document.querySelectorAll("[data-ritmo]").forEach(function (b) {
+    b.addEventListener("click", function () { estado.ritmo = +b.getAttribute("data-ritmo"); marcar("ritmo", estado.ritmo); pintar(); });
+  });
+  fechaIn.addEventListener("change", pintar);
+  document.getElementById("ics").addEventListener("click", ics);
+
+  function sabadoPorDefecto() { var d = mas(new Date(), 30); d.setHours(12); while (d.getDay() !== 6) d = mas(d, 1); return d; }
+  fechaIn.value = iso(sabadoPorDefecto());
+  pintar();
+})();
+</script>
+</body>
+</html>
