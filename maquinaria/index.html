@@ -162,7 +162,7 @@ footer { margin-top:40px; padding-top:12px; border-top:1px solid var(--linea); f
       <button type="button" data-puestos="3" aria-pressed="false">3</button>
       <button type="button" data-puestos="4" aria-pressed="true">4</button>
     </div>
-    <p class="nota">Toca un número. Las cantidades y el total de la lista cambian solos: 1 hidrolavadora por cada 2 puestos (redondeando hacia arriba) y 1 kit de aire por puesto. Compresor, espumadora, aspiradora y bomba van una sola vez.</p>
+    <p class="nota">Toca un número. Las cantidades y el total de la lista cambian solos: 1 hidrolavadora por cada 2 puestos (redondeando hacia arriba) y 1 kit de aire por puesto. Compresor, espumadora y bomba van una sola vez. La aspiradora es opcional.</p>
   </section>
 
   <div class="resumen" aria-label="Resumen">
@@ -171,14 +171,14 @@ footer { margin-top:40px; padding-top:12px; border-top:1px solid var(--linea); f
       <ul class="compra">
         <li><b class="vivo" id="res-hidro">2</b> hidrolavadora(s) Annovi Reverberi 1.750 PSI</li>
         <li><b class="vivo" id="res-aire">4</b> kit(s) de aire</li>
-        <li><b>1</b> compresor, 1 espumadora, 1 aspiradora y 1 polichadora</li>
+        <li><b>1</b> compresor, 1 espumadora y 1 polichadora (la aspiradora es opcional)</li>
         <li><b>1</b> bomba con su control de presión, 2 isotanques y 2 filtros</li>
       </ul>
     </div>
     <div>
       <h3>Cuánto cuesta</h3>
-      <b class="vivo" id="res-total">$14.806.540</b>
-      <p id="res-txt">Total para 4 puestos. Sin la hidrolavadora opcional de 2.175 PSI.</p>
+      <b class="vivo" id="res-total">$11.463.540</b>
+      <p id="res-txt">Total para 4 puestos. Sin lo opcional: la hidrolavadora de 2.175 PSI y la aspiradora.</p>
     </div>
     <div>
       <h3>Dónde</h3>
@@ -249,9 +249,9 @@ footer { margin-top:40px; padding-top:12px; border-top:1px solid var(--linea); f
         <tr data-id="m6">
           <td class="c-check"><input type="checkbox" id="m6" aria-label="Aspiradora industrial Kärcher NT 70/2 Me Classic"></td>
           <td class="c-herr"><span class="num">07</span><label for="m6"><strong>Aspiradora industrial Kärcher NT 70/2 Me Classic</strong></label><span class="medida">De tacho · 70 L</span></td>
-          <td class="c-cant">1</td>
+          <td class="c-cant">Opcional</td>
           <td class="c-precio"><span class="p-linea"><b>$3.343.000</b> c/u</span></td>
-          <td class="c-uso">Con una alcanza. No es de uso continuo, aunque esta lo resiste sin problema.</td>
+          <td class="c-uso">Opcional: no es indispensable para abrir. Si la compras, con una alcanza; no es de uso continuo, aunque esta lo resiste sin problema.</td>
           <td class="c-marca">Mercado Libre<a class="btn comprar" href="https://www.mercadolibre.com.co/aspiradora-industrial-de-tacho-krcher-professional-nt-702-me-classic-70l-plateado-y-gris-oscuro-60hz/p/MCO23341335" target="_blank" rel="noopener">Comprar ahora</a></td>
         </tr>
         <tr data-id="m7">
@@ -305,8 +305,8 @@ footer { margin-top:40px; padding-top:12px; border-top:1px solid var(--linea); f
       </tbody>
     </table>
   </div>
-  <div class="total"><span id="total-txt">Total para 4 puestos</span><span id="total-val">$14.806.540</span></div>
-  <p class="nota">El total no incluye la hidrolavadora opcional de 2.175 PSI ($3.599.900 c/u). Lleva el compresor de Aquatech; si compras el de INGM, resta $150.000.</p>
+  <div class="total"><span id="total-txt">Total para 4 puestos</span><span id="total-val">$11.463.540</span></div>
+  <p class="nota">El total no incluye lo opcional: la hidrolavadora de 2.175 PSI ($3.599.900 c/u) ni la aspiradora ($3.343.000). Lleva el compresor de Aquatech; si compras el de INGM, resta $150.000.</p>
 
   <section class="proveedores">
     <h2>Proveedores</h2>
@@ -418,7 +418,7 @@ footer { margin-top:40px; padding-top:12px; border-top:1px solid var(--linea); f
     document.getElementById("res-hidro").textContent = hidro;
     document.getElementById("res-aire").textContent = n;
     document.getElementById("res-total").textContent = cop(suma);
-    document.getElementById("res-txt").textContent = "Total para " + n + (n === 1 ? " puesto" : " puestos") + ". Sin la hidrolavadora opcional de 2.175 PSI.";
+    document.getElementById("res-txt").textContent = "Total para " + n + (n === 1 ? " puesto" : " puestos") + ". Sin lo opcional: la hidrolavadora de 2.175 PSI y la aspiradora.";
   }
   botones.forEach(function (b) {
     b.addEventListener("click", function () {
