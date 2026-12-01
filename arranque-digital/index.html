@@ -4,30 +4,91 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Arranque digital · Mapa Mónaco</title>
+<title>Arranque digital Mónaco</title>
+<meta name="description" content="Las 5 cuentas que tu lavadero necesita antes de grabar videos o sacar pauta: Gmail, WhatsApp Business, Instagram, Facebook y TikTok.">
 <link rel="stylesheet" href="../assets/mapa.css">
 <script src="../assets/ruta.js" defer></script>
 <style>
+  /* Estilo Mónaco: blanco tipo Apple, Helvetica Neue, #f5f5f7 y dorado #c0a44d (igual que Contenido, Calendario y Mensajes) */
+  :root {
+    --m-tinta:#1d1d1f; --m-tinta-2:#424245; --m-gris:#86868b; --m-suave:#f5f5f7;
+    --m-linea:#e5e5ea; --m-oro:#c0a44d; --m-oro-osc:#8a7330; --m-oro-suave:#f8f3e4;
+    --m-azul:#0071e3; --m-rojo:#b3261e; --m-rojo-suave:#fbeceb; --m-verde:#1d7a46; --m-verde-suave:#eaf5ee;
+    --m-font:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
+    color-scheme: light;
+  }
+  html, body { background:#ffffff; color:var(--m-tinta); font-family:var(--m-font) }
+  body { margin:0; font-size:17px; line-height:1.45; letter-spacing:-0.01em }
   .rm-barra { display:none !important }
-  /* Pestañas Arranque | Contenido | Calendario | Mensajes */
-  .barra-top { position:sticky; top:0; z-index:30; display:flex; align-items:center; gap:10px;
-    padding:10px 16px; background:rgba(255,255,255,.92); backdrop-filter:saturate(180%) blur(12px);
-    -webkit-backdrop-filter:saturate(180%) blur(12px); border-bottom:1px solid #e5e5ea; font-size:14px }
-  .barra-top > a { color:#1d1d1f; text-decoration:none; font-weight:600; white-space:nowrap }
-  .barra-top .relleno { width:62px; flex:none }
-  .pestanas { display:flex; background:#f5f5f7; border-radius:980px; padding:3px; margin:0 auto; min-width:0 }
-  .pestanas a { padding:6px 16px; border-radius:980px; color:#424245; font-weight:600; white-space:nowrap; text-decoration:none }
-  .pestanas a[aria-current="page"] { background:#fff; color:#1d1d1f; box-shadow:0 1px 3px rgba(0,0,0,.12) }
-  @media print { .barra-top { display:none !important } }
 
+  .barra-top { position:sticky; top:0; z-index:20; display:flex; align-items:center; gap:12px;
+    padding:10px max(16px, env(safe-area-inset-left,0px)); background:rgba(255,255,255,.92);
+    backdrop-filter:saturate(180%) blur(12px); -webkit-backdrop-filter:saturate(180%) blur(12px);
+    border-bottom:1px solid var(--m-linea); font-size:14px }
+  .barra-top a { color:var(--m-tinta); text-decoration:none; font-weight:600 }
+  .pestanas { display:flex; background:var(--m-suave); border-radius:980px; padding:3px; margin:0 auto }
+  .pestanas a { padding:6px 16px; border-radius:980px; color:var(--m-tinta-2) !important; font-weight:600; white-space:nowrap }
+  .pestanas a[aria-current="page"] { background:#fff; color:var(--m-tinta) !important; box-shadow:0 1px 3px rgba(0,0,0,.12) }
+  .barra-top .relleno { width:52px }
   @media (max-width:560px) { .barra-top { gap:6px } .barra-top .relleno, .barra-top .txt-mapa { display:none } .pestanas a { padding:6px 8px !important; font-size:12.5px } }
   @media (max-width:350px) { .pestanas a { padding:5px 6px !important; font-size:12px } }
+
+  .slide { min-width:0; box-sizing:border-box; padding:48px max(16px, env(safe-area-inset-left,0px)) 56px;
+    border-bottom:1px solid var(--m-linea); max-width:1080px; margin:0 auto; scroll-margin-top:52px }
+  .slide .num { font-size:12px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--m-oro-osc); margin:0 0 10px }
+  .slide h1, .slide h2 { border:0; padding:0; font-weight:800; letter-spacing:-0.025em; text-wrap:balance; color:var(--m-tinta) }
+  .slide h1 { font-size:clamp(34px, 6.2vw, 68px); line-height:1.03; margin:0 0 18px }
+  .slide h2 { font-size:clamp(28px, 4.4vw, 50px); line-height:1.06; margin:0 0 18px }
+  .slide h3 { font-size:clamp(18px, 1.9vw, 22px); font-weight:800; margin:0 0 6px; letter-spacing:-0.01em }
+  .slide p { margin:0 0 12px }
+  .slide .lead { font-size:clamp(19px, 2.2vw, 26px); line-height:1.3; color:var(--m-tinta-2); max-width:34em; margin:0 0 24px }
+  .chico { font-size:14px; color:var(--m-gris) }
+  a.link { color:var(--m-oro-osc); font-weight:700 }
+
+  .grid { display:grid; gap:14px }
+  .g2 { grid-template-columns:repeat(2, minmax(0,1fr)) }
+  .g3 { grid-template-columns:repeat(3, minmax(0,1fr)) }
+  @media (max-width:760px) { .g2,.g3 { grid-template-columns:1fr } }
+  .card { min-width:0; background:var(--m-suave); border-radius:18px; padding:20px 20px 16px; border:1px solid rgba(0,113,227,.14) }
+  .card p:last-child { margin-bottom:0 }
+  .card.oro-c { background:var(--m-oro-suave) }
+  .card.mal { background:var(--m-rojo-suave) }
+  .card .etq { display:inline-block; font-size:12px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; margin:0 0 8px; color:var(--m-oro-osc) }
+  .card.mal .etq { color:var(--m-rojo) }
+  .card .ico { font-size:26px; line-height:1; display:block; margin:0 0 10px }
+
+  .btn { font:inherit; font-size:15px; font-weight:700; border:0; border-radius:980px; padding:11px 18px; cursor:pointer; text-decoration:none; display:inline-block }
+  .btn.oro { background:var(--m-oro); color:#fff } .btn.oro:hover { background:var(--m-oro-osc) }
+  .btn.claro { background:#fff; color:var(--m-tinta); border:1px solid var(--m-linea) }
+
+  /* Las 5 cuentas */
+  .cuentas { list-style:none; margin:0; padding:0; display:grid; gap:12px }
+  .cuentas li { display:grid; grid-template-columns:52px minmax(0,1fr); gap:16px; align-items:start; background:var(--m-suave);
+    border:1px solid rgba(0,113,227,.14); border-radius:18px; padding:18px 20px }
+  .cuentas .nro { width:44px; height:44px; border-radius:50%; background:var(--m-oro); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:18px }
+  .cuentas p { margin:0 0 8px }
+  .listo { display:inline-block; font-size:14px; font-weight:700; color:var(--m-verde); background:var(--m-verde-suave); border-radius:10px; padding:6px 10px; margin:2px 0 0 }
+  @media (max-width:560px) { .cuentas li { grid-template-columns:38px minmax(0,1fr); gap:12px; padding:16px } .cuentas .nro { width:36px; height:36px; font-size:16px } }
+
+  /* Biografía */
+  .bio { background:#fff; border:1px solid rgba(0,113,227,.18); border-radius:22px; padding:22px; max-width:520px }
+  .bio .texto { font-size:18px; line-height:1.55; white-space:pre-line; margin:0 0 16px }
+  .bio .texto i { font-style:normal; color:var(--m-oro-osc); font-weight:700 }
+  .copiado { font-size:14px; color:var(--m-verde); font-weight:700; margin-left:10px }
+
+  .pie-deck { max-width:1080px; margin:0 auto; padding:24px max(16px, env(safe-area-inset-left,0px)) 48px; color:var(--m-gris); font-size:14px }
+  .pie-deck .btn { margin:0 0 14px }
+
+  @media print {
+    .barra-top, .btn, .no-imprimir { display:none !important }
+    .slide { padding:16px 0; border:0; break-inside:avoid-page }
+  }
 </style>
 </head>
 <body data-tarea="arranque-digital">
 
 <header class="barra-top">
-  <a href="../">←<span class="txt-mapa"> Mapa</span></a>
+  <a href="../" aria-label="Volver al mapa">←<span class="txt-mapa"> Mapa</span></a>
   <nav class="pestanas" aria-label="Guías de redes">
     <a href="./" aria-current="page">Arranque</a>
     <a href="../redes-sociales/">Contenido</a>
@@ -36,82 +97,131 @@
   </nav>
   <span class="relleno"></span>
 </header>
-<main class="hoja">
-  <p class="ubicacion" id="ruta-ubicacion">Paso 4 · Conseguir clientes</p>
+
+<main>
+
+<!-- Portada -->
+<section class="slide">
+  <p class="num" id="ruta-ubicacion">Paso 4 · Conseguir clientes</p>
   <h1>Lo que necesitamos para arrancar el marketing</h1>
-  <p class="bajada">Antes de grabar videos o sacar pauta, tu lavadero tiene que <strong>existir en internet</strong>. Esto es lo que debe estar listo.</p>
+  <p class="lead">Antes de grabar videos o sacar pauta, tu lavadero tiene que <b>existir en internet</b>. Son 5 cuentas, en este orden, y unas cosas que nos mandas al final.</p>
+  <p><a class="btn oro" href="#cuentas">Ver las 5 cuentas ↓</a></p>
+</section>
 
-  <div class="resumen" aria-label="Qué tener a mano">
-    <div class="ancho">
-      <h3>Ten esto a mano</h3>
-      <ul>
-        <li>El celular del negocio, cargado y con datos.</li>
-        <li>Una SIM nueva, sin uso, a nombre de un socio, y la cédula de ese socio.</li>
-        <li>Tu Facebook personal abierto (de ahí sale la página del negocio).</li>
-        <li>El nombre del negocio confirmado: el mismo de la Cámara y del letrero.</li>
-        <li>El logo en imagen cuadrada.</li>
-        <li>La dirección exacta del local y el horario que vas a tener.</li>
-      </ul>
-    </div>
+<!-- Ten esto a mano -->
+<section class="slide" id="a-mano">
+  <p class="num">Antes de empezar</p>
+  <h2>Ten esto a mano</h2>
+  <div class="grid g3">
+    <div class="card"><span class="ico">📱</span><h3>El celular del negocio</h3><p>Cargado y con datos.</p></div>
+    <div class="card"><span class="ico">💳</span><h3>Una SIM nueva</h3><p>Sin uso, a nombre de un socio, y la cédula de ese socio.</p></div>
+    <div class="card"><span class="ico">👤</span><h3>Tu Facebook personal</h3><p>Abierto: de ahí sale la página del negocio.</p></div>
+    <div class="card"><span class="ico">🏷️</span><h3>El nombre del negocio</h3><p>Confirmado: el mismo de la Cámara y del letrero.</p></div>
+    <div class="card"><span class="ico">🖼️</span><h3>El logo</h3><p>En imagen cuadrada.</p></div>
+    <div class="card"><span class="ico">📍</span><h3>Dirección y horario</h3><p>La dirección exacta del local y el horario que vas a tener.</p></div>
   </div>
+</section>
 
-  <h2>Lo que debe quedar creado</h2>
-  <p>Las cuentas las creas <strong>tú</strong>, desde tu celular y desde tu zona: así las redes te dan más alcance. Mismo nombre, mismo usuario @ y mismo logo en todas.</p>
-  <ol class="tres">
-    <li>
+<!-- Las 5 cuentas -->
+<section class="slide" id="cuentas">
+  <p class="num">Lo que debe quedar creado</p>
+  <h2>Las 5 cuentas, en este orden</h2>
+  <p class="lead">Las cuentas las creas <b>tú</b>, desde tu celular y desde tu zona: así las redes te dan más alcance. Mismo nombre, mismo usuario @ y mismo logo en todas.</p>
+  <ol class="cuentas">
+    <li><span class="nro">1</span><div>
       <h3>Correo Gmail del negocio</h3>
       <p>Con él se crean todas las redes. Nunca el correo personal de nadie. La contraseña la guardas tú.</p>
-      <p class="listo-cuando">✔ Listo cuando: tiene la verificación en dos pasos activa.</p>
-    </li>
-    <li>
+      <span class="listo">✔ Listo cuando: tiene la verificación en dos pasos activa.</span>
+    </div></li>
+    <li><span class="nro">2</span><div>
       <h3>WhatsApp Business con la SIM nueva</h3>
       <p>Ni tu número personal ni una SIM vieja. Perfil de empresa completo: nombre, logo, categoría, descripción, dirección, horario y correo.</p>
-      <p class="listo-cuando">✔ Listo cuando: tiene bienvenida, ausencia, respuestas rápidas (/ubicacion y /horario) y catálogo sin precios.</p>
-    </li>
-    <li>
+      <span class="listo">✔ Listo cuando: tiene bienvenida, ausencia, respuestas rápidas (/ubicacion y /horario) y catálogo sin precios.</span>
+    </div></li>
+    <li><span class="nro">3</span><div>
       <h3>Instagram en modo creador</h3>
-      <p>Cuenta nueva con el correo del negocio, no tu Instagram personal convertido. Tipo de cuenta: <strong>Creador</strong>, no Empresa.</p>
-      <p class="listo-cuando">✔ Listo cuando: es pública, tiene la biografía y el WhatsApp de contacto.</p>
-    </li>
-    <li>
+      <p>Cuenta nueva con el correo del negocio, no tu Instagram personal convertido. Tipo de cuenta: <b>Creador</b>, no Empresa.</p>
+      <span class="listo">✔ Listo cuando: es pública, tiene la biografía y el WhatsApp de contacto.</span>
+    </div></li>
+    <li><span class="nro">4</span><div>
       <h3>Página de Facebook</h3>
       <p>Se crea desde tu perfil, pero tu perfil personal no se ve. Logo, foto del local de portada, dirección, horario y botón «Enviar mensaje de WhatsApp».</p>
-      <p class="listo-cuando">✔ Listo cuando: Instagram aparece vinculado a la página.</p>
-    </li>
-    <li>
+      <span class="listo">✔ Listo cuando: Instagram aparece vinculado a la página.</span>
+    </div></li>
+    <li><span class="nro">5</span><div>
       <h3>TikTok como cuenta personal</h3>
-      <p>Con el correo del negocio y el mismo usuario. <strong>No la pases a cuenta de empresa</strong>: pierdes los sonidos que están pegando.</p>
-      <p class="listo-cuando">✔ Listo cuando: tiene la biografía con el número de WhatsApp.</p>
-    </li>
+      <p>Con el correo del negocio y el mismo usuario. <b>No la pases a cuenta de empresa</b>: pierdes los sonidos que están pegando.</p>
+      <span class="listo">✔ Listo cuando: tiene la biografía con el número de WhatsApp.</span>
+    </div></li>
   </ol>
+</section>
 
-  <h2>La biografía, igual en todas</h2>
-  <p class="say">🏍 Lavado y detailing de motos en [barrio], [ciudad]<br>📍 [Dirección exacta]<br>🕒 [Días] [apertura]–[cierre]<br>💬 Escríbenos y agenda tu lavado 👇<br>🔗 Ubicación: [enlace]</p>
-  <p class="meta">Siempre la dirección exacta, no solo el barrio. Sin precios. ¿Local en obra? En vez del horario pon «Próxima apertura».</p>
-
-  <h2>Lo que nos tienes que mandar</h2>
-  <ul>
-    <li><strong>«LISTO» al grupo</strong> con tu usuario @ cuando termines las cuentas.</li>
-    <li>El <strong>logo en buena calidad</strong> y <strong>5 fotos propias</strong> del local.</li>
-    <li><strong>Acceso a la página</strong>: en Facebook e Instagram agrega a Mónaco como persona con acceso parcial. Nosotros aceptamos desde nuestra cuenta.</li>
-    <li>Para <strong>Google Maps</strong> (lo creamos nosotros): la dirección exacta con nomenclatura, barrio y ciudad. El acceso al correo se hace juntos, en vivo. Más adelante se verifica con un video que grabas en el local.</li>
-  </ul>
-
-  <div class="caja alerta-caja">
-    <h3>Tres reglas que no se negocian</h3>
-    <ul>
-      <li><strong>Nunca</strong> escribas una clave en el grupo ni en ningún chat. Si ya pasó, cámbiala ese mismo día.</li>
-      <li><strong>Cero difusiones</strong> con el número nuevo: primero que te escriban amigos y familia, y contesta todo. Las difusiones llegan en la preventa.</li>
-      <li><strong>Solo fotos propias</strong>: nunca fotos de otro negocio ni del local anterior.</li>
-    </ul>
+<!-- Biografía -->
+<section class="slide" id="biografia">
+  <p class="num">La biografía</p>
+  <h2>Igual en todas las redes</h2>
+  <p class="lead">Cópiala, cambia lo que está en dorado y pégala en Instagram, Facebook, TikTok y WhatsApp.</p>
+  <div class="bio">
+    <p class="texto" id="bio-texto">🏍 Lavado y detailing de motos en <i>[barrio]</i>, <i>[ciudad]</i>
+📍 <i>[Dirección exacta]</i>
+🕒 <i>[Días]</i> <i>[apertura]</i>–<i>[cierre]</i>
+💬 Escríbenos y agenda tu lavado 👇
+🔗 Ubicación: <i>[enlace]</i></p>
+    <button class="btn oro" type="button" id="copiar">Copiar la biografía</button><span class="copiado" id="copiado" aria-live="polite"></span>
   </div>
+  <div class="grid g3" style="margin-top:18px">
+    <div class="card"><h3>La dirección exacta</h3><p>No solo el barrio: con nomenclatura, para que lleguen sin preguntar.</p></div>
+    <div class="card mal"><span class="etq">No va</span><h3>Precios</h3><p>Los precios se dan por WhatsApp, no en la biografía.</p></div>
+    <div class="card oro-c"><h3>¿Local en obra?</h3><p>En vez del horario pon «Próxima apertura».</p></div>
+  </div>
+</section>
 
-  <div id="ruta-cierre"></div>
+<!-- Lo que nos mandas -->
+<section class="slide" id="mandar">
+  <p class="num">Cuando termines</p>
+  <h2>Lo que nos tienes que mandar</h2>
+  <div class="grid g2">
+    <div class="card oro-c"><span class="etq">Al grupo</span><h3>«LISTO» con tu usuario @</h3><p>Cuando termines las 5 cuentas.</p></div>
+    <div class="card"><span class="etq">Fotos</span><h3>El logo y 5 fotos del local</h3><p>El logo en buena calidad y 5 fotos propias del local.</p></div>
+    <div class="card"><span class="etq">Accesos</span><h3>Acceso parcial a la página</h3><p>En Facebook e Instagram agrega a Mónaco como persona con acceso parcial. Nosotros aceptamos desde nuestra cuenta.</p></div>
+    <div class="card"><span class="etq">Google Maps · lo creamos nosotros</span><h3>La dirección completa</h3><p>Con nomenclatura, barrio y ciudad. El acceso al correo se hace juntos, en vivo. Más adelante se verifica con un video que grabas en el local.</p></div>
+  </div>
+</section>
 
-  <footer class="pie">
-    <a class="boton" href="#whatsapp" data-whatsapp>¿Te trabaste? Escríbenos por WhatsApp</a>
-    <p>Mónaco · Moto Detailing · ¿Algo no coincide? Avísale a tu asesor Mónaco.</p>
-  </footer>
+<!-- Reglas -->
+<section class="slide" id="reglas">
+  <p class="num">No se negocian</p>
+  <h2>Tres reglas</h2>
+  <div class="grid g3">
+    <div class="card mal"><span class="etq">Claves</span><h3>Nunca por chat</h3><p>Ni en el grupo ni en ningún chat. Si ya pasó, cámbiala ese mismo día.</p></div>
+    <div class="card mal"><span class="etq">Difusiones</span><h3>Cero con el número nuevo</h3><p>Primero que te escriban amigos y familia, y contesta todo. Las difusiones llegan en la preventa.</p></div>
+    <div class="card mal"><span class="etq">Fotos</span><h3>Solo fotos propias</h3><p>Nunca fotos de otro negocio ni del local anterior.</p></div>
+  </div>
+  <p style="margin-top:22px">¿Ya están las cuentas? Sigue con <a class="link" href="../redes-sociales/">Contenido →</a></p>
+  <div id="ruta-cierre" style="margin-top:28px"></div>
+</section>
+
 </main>
+
+<footer class="pie-deck">
+  <a class="btn claro" href="#whatsapp" data-whatsapp>¿Te trabaste? Escríbenos por WhatsApp</a>
+  <p>Mónaco · Moto Detailing · Arranque digital · ¿Algo no coincide? Avísale a tu asesor Mónaco.</p>
+</footer>
+
+<script>
+(function () {
+  var b = document.getElementById("copiar"), ok = document.getElementById("copiado");
+  b.addEventListener("click", function () {
+    var t = document.getElementById("bio-texto").innerText.trim();
+    function listo() { ok.textContent = "Copiada ✔"; setTimeout(function () { ok.textContent = ""; }, 2500); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(listo, function () { respaldo(t); listo(); });
+    else { respaldo(t); listo(); }
+  });
+  function respaldo(t) {
+    var a = document.createElement("textarea"); a.value = t; a.style.position = "fixed"; a.style.opacity = "0";
+    document.body.appendChild(a); a.select(); try { document.execCommand("copy"); } catch (e) {} document.body.removeChild(a);
+  }
+})();
+</script>
 </body>
 </html>
