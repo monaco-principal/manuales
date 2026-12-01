@@ -69,8 +69,8 @@
     { id: "maquinaria", paso: 3, url: "maquinaria/",
       title: "Qué máquinas compro", verb: "Hidrolavadoras, compresor, espumadora y bomba",
       keywords: ["maquinaria", "máquinas", "maquinas", "hidrolavadora", "compresor", "espumadora", "bomba", "aspiradora", "comprar"] },
-    { id: "herramientas-kit-arrastre", paso: 3, url: "herramientas-kit-arrastre/",
-      title: "Kit de arrastre", verb: "Las herramientas de cada puesto de lavado",
+    { id: "herramientas-puesto", paso: 3, url: "herramientas-puesto/",
+      title: "Herramientas del puesto", verb: "Las herramientas de cada puesto de lavado",
       keywords: ["herramientas", "kit", "arrastre", "puesto", "pistola", "manguera"] },
     { id: "insumos-lavadero", paso: 3, url: "insumos-lavadero/",
       title: "Insumos del lavadero", verb: "Químicos y elementos para el primer mes",
@@ -139,6 +139,8 @@
     try { return JSON.parse(localStorage.getItem(CLAVE)) || {}; } catch (e) { return {}; }
   }
   var hechos = leer();
+  // La página "herramientas-kit-arrastre" pasó a llamarse "herramientas-puesto" (dic-2026)
+  if (hechos["herramientas-kit-arrastre"]) { hechos["herramientas-puesto"] = 1; delete hechos["herramientas-kit-arrastre"]; try { localStorage.setItem(CLAVE, JSON.stringify(hechos)); } catch (e) {} }
   function guardar() {
     try { localStorage.setItem(CLAVE, JSON.stringify(hechos)); } catch (e) {}
   }
