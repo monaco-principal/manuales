@@ -114,12 +114,35 @@ footer { margin-top:40px; padding-top:12px; border-top:1px solid var(--linea); f
 .estado { margin-top:36px; padding-top:14px; border-top:2px solid var(--tinta) }
 .estado h2 { border-top:0; padding-top:0 }
 .hoja > .pie p { font-size:12px }
+
+  .rm-barra { display:none !important }
+  /* Pestañas Maquinaria | Kit de arrastre | Insumos */
+  .barra-compras { position:sticky; top:0; z-index:30; display:flex; align-items:center; gap:10px;
+    padding:10px 16px; background:rgba(255,255,255,.92); backdrop-filter:saturate(180%) blur(12px);
+    -webkit-backdrop-filter:saturate(180%) blur(12px); border-bottom:1px solid #e5e5ea; font-size:14px }
+  .barra-compras > a { color:#1d1d1f; text-decoration:none; font-weight:600; white-space:nowrap }
+  .barra-compras .relleno { width:62px; flex:none }
+  .pestanas { display:flex; background:#f5f5f7; border-radius:980px; padding:3px; margin:0 auto; min-width:0 }
+  .pestanas a { padding:6px 16px; border-radius:980px; color:#424245; font-weight:600; white-space:nowrap; text-decoration:none }
+  .pestanas a[aria-current="page"] { background:#fff; color:#1d1d1f; box-shadow:0 1px 3px rgba(0,0,0,.12) }
+  @media (max-width:560px) { .barra-compras { padding:8px 10px; gap:6px } .barra-compras .relleno { display:none }
+    .barra-compras .mapa-txt { display:none } .pestanas a { padding:6px 10px; font-size:13px } }
+  @media print { .barra-compras { display:none !important } }
 </style>
 </head>
 <body data-tarea="insumos-lavadero">
 
+<header class="barra-compras">
+  <a href="../">←<span class="mapa-txt"> Mapa</span></a>
+  <nav class="pestanas" aria-label="Qué comprar">
+    <a href="../maquinaria/">Maquinaria</a>
+    <a href="../herramientas-kit-arrastre/">Kit de arrastre</a>
+    <a href="../insumos-lavadero/" aria-current="page">Insumos</a>
+  </nav>
+  <span class="relleno"></span>
+</header>
+
 <main class="hoja">
-  <a class="migas" href="../">← Mapa</a>
   <p class="ubicacion" id="ruta-ubicacion">Paso 3 · Montar y comprar</p>
   <h1>Insumos del lavadero</h1>
   <p class="bajada">Lo que hay que comprar para arrancar, con cantidades para un mes a pleno rendimiento y precios de referencia de octubre de 2026. Chulea cada insumo cuando ya lo tengas en el local.</p>
