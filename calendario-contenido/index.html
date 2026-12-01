@@ -136,6 +136,9 @@
     .barra-top, .botones, .armador .campos, .no-imprimir { display:none !important }
     .slide { padding:16px 0; border:0 } .slide:not(#armar) { display:none } .lista-pub a { display:none }
   }
+
+  @media (max-width:560px) { .barra-top { gap:6px } .barra-top .relleno, .barra-top .txt-mapa { display:none } .pestanas a { padding:6px 8px !important; font-size:12.5px } }
+  @media (max-width:350px) { .pestanas a { padding:5px 6px !important; font-size:12px } }
 </style>
 </head>
 <body data-tarea="calendario-contenido">
@@ -143,6 +146,7 @@
 <header class="barra-top">
   <a href="../" aria-label="Volver al mapa">←<span class="txt-mapa"> Mapa</span></a>
   <nav class="pestanas" aria-label="Guías de redes">
+    <a href="../arranque-digital/">Arranque</a>
     <a href="../redes-sociales/">Contenido</a>
     <a href="./" aria-current="page">Calendario</a>
     <a href="../mensajes-redes/">Mensajes</a>

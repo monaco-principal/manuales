@@ -178,13 +178,17 @@
 
   @media print { .barra-top, .indice, .controles, .copiar, .probador { display:none !important } .error .por { display:block } }
   @media (prefers-reduced-motion:reduce) { * { animation:none !important; transition:none !important } }
+
+  @media (max-width:560px) { .barra-top { gap:6px } .barra-top .relleno, .barra-top .txt-mapa { display:none } .pestanas a { padding:6px 8px !important; font-size:12.5px } }
+  @media (max-width:350px) { .pestanas a { padding:5px 6px !important; font-size:12px } }
 </style>
 </head>
 <body data-tarea="mensajes-redes">
 
 <header class="barra-top">
-  <a href="../">← Mapa</a>
+  <a href="../">←<span class="txt-mapa"> Mapa</span></a>
   <nav class="pestanas" aria-label="Guías de redes">
+    <a href="../arranque-digital/">Arranque</a>
     <a href="../redes-sociales/">Contenido</a>
     <a href="../calendario-contenido/">Calendario</a>
     <a href="./" aria-current="page">Mensajes</a>
