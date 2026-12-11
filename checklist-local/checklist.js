@@ -9,13 +9,15 @@
   var CLAVE = "monaco-checklist-local-v1";
 
   /* c: r = 🔴 obligatorio · a = 🟡 se resuelve con presupuesto · v = 🟢 mejora el negocio */
+  /* Preguntas en positivo: "Sí" siempre es la respuesta buena y "No" descarta el local.
+     q = la pregunta que se ve · t = el problema, como sale en el resumen para el asesor. */
   var ALERTAS = [
-    { id: "al-alcantarillado", t: "No tiene conexión al alcantarillado público." },
-    { id: "al-piso", t: "El piso es de tierra o madera." },
-    { id: "al-escalones", t: "La entrada tiene escalones altos y no se puede poner rampa." },
-    { id: "al-residencial", t: "Es zona residencial exclusiva, donde NO permiten negocios." },
-    { id: "al-agua", t: "No tiene agua potable con contador propio (independiente)." },
-    { id: "al-dueno", t: "El dueño NO deja hacer adecuaciones (romper piso, instalar la trampa de grasas)." }
+    { id: "al-alcantarillado", q: "¿El local está conectado al alcantarillado público?", t: "No tiene conexión al alcantarillado público." },
+    { id: "al-piso", q: "¿El piso es de concreto, cemento o baldosa (no de tierra ni de madera)?", t: "El piso es de tierra o madera." },
+    { id: "al-escalones", q: "¿Las motos pueden entrar sin escalones altos, o se puede poner una rampa?", t: "La entrada tiene escalones altos y no se puede poner rampa." },
+    { id: "al-residencial", q: "¿En esa zona se permiten negocios (no es solo de vivienda)?", t: "Es zona residencial exclusiva, donde no permiten negocios." },
+    { id: "al-agua", q: "¿Tiene agua potable con contador propio (independiente)?", t: "No tiene agua potable con contador propio (independiente)." },
+    { id: "al-dueno", q: "¿El dueño deja hacer adecuaciones (romper el piso, instalar la trampa de grasas)?", t: "El dueño no deja hacer adecuaciones (romper piso, instalar la trampa de grasas)." }
   ];
 
   var SECCIONES = [
@@ -24,10 +26,10 @@
       items: [
         { id: "uso-suelo", c: "r", t: "Uso de suelo compatible",
           d: "¿Se permite en esa dirección un negocio de \"servicios\", \"limpieza\" o \"lavadero\"? Pregúntale primero al dueño y luego confírmalo en Planeación Municipal." },
-        { id: "no-residencial", c: "r", t: "No es zona residencial exclusiva",
-          d: "Confírmalo en Planeación Municipal o en el POT/PBOT del municipio." },
-        { id: "servicios", c: "r", t: "Servicios públicos legales",
-          d: "¿Tiene contadores de agua y luz propios (independientes)? ¿Son comerciales o residenciales?" }
+        { id: "no-residencial", c: "r", t: "La zona permite negocios",
+          d: "¿No es zona solo de vivienda? Confírmalo en Planeación Municipal o en el POT/PBOT del municipio." },
+        { id: "servicios", c: "r", t: "Contadores de agua y luz propios",
+          d: "¿Tiene contadores independientes, solo para el local? Pregunta también si son comerciales o residenciales." }
       ],
       tips: [
         "El último recibo del impuesto predial dice si el local es comercial o residencial. Pídeselo al dueño.",
@@ -38,26 +40,26 @@
     { id: "s2", n: 2, t: "Agua y desagües",
       items: [
         { id: "presion", c: "a", t: "Buena presión del agua",
-          d: "Haz UNA de estas dos pruebas:",
+          d: "¿El agua sale con fuerza? Haz UNA de estas dos pruebas:",
           extra:
             '<div class="cl-prueba"><b>Prueba del balde</b><p>Abre la llave al máximo y llena un balde de 10 litros.</p>' +
             '<ul><li>⏱ Menos de 30 segundos = excelente</li><li>30 a 45 segundos = aceptable</li><li>60 segundos = mala presión</li></ul></div>' +
             '<div class="cl-prueba"><b>Prueba del pulgar</b><p>Abre la llave a toda potencia y trata de tapar la salida con el pulgar.</p>' +
             '<ul><li>No la puedes tapar y salpica = buena presión (30 PSI)</li><li>La tapas fácil = mala presión</li></ul></div>' },
-        { id: "desagues", c: "a", t: "Desagües a la vista",
+        { id: "desagues", c: "a", t: "Tiene desagües",
           d: "¿Hay rejillas o puntos de desagüe conectados al alcantarillado?" },
         { id: "trampa", c: "r", t: "Espacio para la trampa de grasas",
-          d: "Mínimo 60 × 60 × 60 cm, donde se pueda excavar sin tapar el paso. Debe tener al menos 2 cámaras (una para sedimentos y otra para grasas)." },
-        { id: "alcantarillado", c: "a", t: "Conexión al alcantarillado",
+          d: "¿Hay un lugar de mínimo 60 × 60 × 60 cm, donde se pueda excavar sin tapar el paso? La trampa debe tener al menos 2 cámaras (una para sedimentos y otra para grasas)." },
+        { id: "alcantarillado", c: "a", t: "Conecta al alcantarillado",
           d: "¿Conecta al sistema sanitario? Confírmalo con la empresa de acueducto de tu ciudad." },
-        { id: "medidor", c: "a", t: "Tamaño del medidor de agua",
-          d: "¿Es de ½\" o de ¾\"? El de ¾\" es mejor para la cantidad de agua que gasta un lavadero." },
+        { id: "medidor", c: "a", t: "Medidor de agua de ¾\"",
+          d: "¿El medidor es de ¾\"? Es el mejor para la cantidad de agua que gasta un lavadero. Si es de ½\", toca invertir para cambiarlo." },
         { id: "tanque", c: "v", t: "Espacio para tanque de reserva",
           d: "¿Hay dónde poner un tanque de 500 a 1.000 litros por si cortan el agua?" },
         { id: "tuberia", c: "v", t: "Tubería en buen estado",
-          d: "¿Es PVC o galvanizada vieja? La galvanizada le baja la presión al agua." },
-        { id: "humedades", c: "a", t: "Humedad en paredes o techo",
-          d: "Busca manchas de agua, pintura inflada o moho. Si hay humedad vieja, puede haber daños escondidos en la tubería = gasto extra." }
+          d: "¿La tubería es de PVC? Si es galvanizada vieja, le baja la presión al agua." },
+        { id: "humedades", c: "a", t: "Paredes y techo sin humedad",
+          d: "¿Están libres de manchas de agua, pintura inflada o moho? Si hay humedad vieja, puede haber daños escondidos en la tubería = gasto extra." }
       ],
       legal: '<b>⚠ Ley ambiental:</b> todo lavadero debe tener la trampa de grasas conectada al alcantarillado <b>ANTES de abrir</b>. ' +
         'En Bogotá se pide permiso de vertimientos ante la Secretaría de Ambiente (Decreto 1076 de 2015, Resolución 631 de 2015). ' +
@@ -66,18 +68,18 @@
 
     { id: "s3", n: 3, t: "Electricidad",
       items: [
-        { id: "voltaje", c: "a", t: "Voltaje 110 V y 220 V",
+        { id: "voltaje", c: "a", t: "Tiene 110 V y 220 V",
           d: "¿Tiene acometida de 110 V y de 220 V? Lo ideal es tener las dos. Con 220 V la maquinaria industrial rinde más." },
-        { id: "tomas", c: "a", t: "Tomas eléctricas",
-          d: "Mínimo 5 tomas de 110 V y 2 tomas de 220 V. Si no las tiene, presupuesta el arreglo eléctrico." },
-        { id: "breaker", c: "a", t: "Breaker principal",
-          d: "¿De cuántos amperios es? Una hidrolavadora industrial gasta de 15 a 20 A. Lo mínimo recomendado es 40 A." },
-        { id: "cableado", c: "a", t: "Estado del cableado",
-          d: "¿Es nuevo o viejo? Cables viejos y delgados = riesgo de incendio con máquinas pesadas." },
-        { id: "tierra", c: "a", t: "Polo a tierra",
+        { id: "tomas", c: "a", t: "Suficientes tomas eléctricas",
+          d: "¿Tiene mínimo 5 tomas de 110 V y 2 de 220 V? Si no, presupuesta el arreglo eléctrico." },
+        { id: "breaker", c: "a", t: "Breaker principal de 40 A o más",
+          d: "¿El breaker principal es de mínimo 40 amperios? Una hidrolavadora industrial gasta de 15 a 20 A." },
+        { id: "cableado", c: "a", t: "Cableado en buen estado",
+          d: "¿Los cables se ven nuevos y gruesos? Cables viejos y delgados = riesgo de incendio con máquinas pesadas." },
+        { id: "tierra", c: "a", t: "Tiene polo a tierra",
           d: "¿El local tiene sistema de puesta a tierra? Es obligatorio por RETIE donde hay máquinas y agua." },
-        { id: "iluminacion", c: "v", t: "Iluminación",
-          d: "¿Tiene buena luz o hay que instalar? Hace falta para el detailing y para trabajar de noche." }
+        { id: "iluminacion", c: "v", t: "Buena iluminación",
+          d: "¿Tiene buena luz? Si no, toca instalarla. Hace falta para el detailing y para trabajar de noche." }
       ],
       legal: '<b>⚠ RETIE:</b> las tomas en zonas mojadas deben ser tipo <b>GFCI</b> (protegen contra electrocución). Es obligatorio por el Reglamento Técnico de Instalaciones Eléctricas.' },
 
@@ -85,73 +87,73 @@
       items: [
         { grupo: "Entrada (obligatorio)" },
         { id: "entrada-nivel", c: "r", t: "Entrada a nivel o con rampa suave",
-          d: "Sin escalones que golpeen las motos." },
+          d: "¿Las motos entran sin escalones que las golpeen?" },
         { id: "entrada-ancho", c: "r", t: "Entrada de mínimo 3 metros de ancho",
-          d: "Para que entren y salgan 2 motos al tiempo." },
+          d: "¿Mide 3 metros o más? Así entren y salgan 2 motos al tiempo." },
         { grupo: "Zonas de trabajo" },
         { id: "zona-lavado", c: "a", t: "Zona de lavado",
-          d: "Dos opciones:",
+          d: "¿Cabe una de estas dos opciones?",
           extra:
             '<div class="cl-prueba"><b>Opción A · Por cubículos (recomendada)</b><p>3 × 2,20 m por cubículo, separados con cortinas plásticas impermeables.</p></div>' +
             '<div class="cl-prueba"><b>Opción B · Lavado y secado separados</b><p>Lavado: 3 × 2 m por punto (mínimo 3 × 6 m para 3 puntos). Secado: 4 × 3 m.</p></div>' +
             '<p>Cualquiera de las dos aguanta 1.000 motos al mes con 3 operarios.</p>' },
-        { id: "cuarto-maquinas", c: "a", t: "Cuarto de máquinas",
-          d: "Mínimo 2 × 2 m para tanques, bombas, hidrolavadoras, compresor y shampoocera." },
-        { id: "espera", c: "v", t: "Zona de espera para clientes", d: "Mínimo 9 m², con sillas." },
-        { id: "bano", c: "v", t: "Baño", d: "Sencillo y que funcione." },
-        { id: "bodega", c: "v", t: "Bodega de insumos", d: "Espacio para guardar galones de champú, desengrasante, cera y toallas." },
-        { id: "circulacion", c: "v", t: "Pasillo de circulación", d: "Debe tener 1,5 m de ancho." },
-        { id: "entrega", c: "v", t: "Zona de entrega", d: "Para dejar las motos listas." },
-        { id: "trabajadores", c: "v", t: "Zona de trabajadores", d: "4 m²." },
+        { id: "cuarto-maquinas", c: "a", t: "Espacio para el cuarto de máquinas",
+          d: "¿Hay un espacio de mínimo 2 × 2 m para tanques, bombas, hidrolavadoras, compresor y shampoocera." },
+        { id: "espera", c: "v", t: "Zona de espera para clientes", d: "¿Hay mínimo 9 m² para poner sillas?" },
+        { id: "bano", c: "v", t: "Baño que funcione", d: "¿Tiene un baño, aunque sea sencillo, que funcione?" },
+        { id: "bodega", c: "v", t: "Espacio para bodega de insumos", d: "¿Hay dónde guardar galones de champú, desengrasante, cera y toallas?" },
+        { id: "circulacion", c: "v", t: "Pasillo de circulación", d: "¿Queda un pasillo de 1,5 m de ancho para moverse?" },
+        { id: "entrega", c: "v", t: "Zona de entrega", d: "¿Hay dónde dejar las motos listas?" },
+        { id: "trabajadores", c: "v", t: "Zona de trabajadores", d: "¿Hay unos 4 m² para los trabajadores?" },
         { grupo: "Condiciones generales" },
         { id: "piso", c: "r", t: "Piso de concreto, cemento o baldosa antideslizante",
-          d: "NO tierra ni madera.",
+          d: "¿El piso es firme? Ni tierra ni madera.",
           nota: "⚠ Si es baldosa lisa, las motos se resbalan con el jabón y se caen. Toca picarla o echarle un producto antideslizante (gasto extra)." },
         { id: "pendiente", c: "a", t: "Piso inclinado hacia el desagüe",
-          d: "Si es plano, hay que arreglarlo (presupuesto)." },
-        { id: "ventilacion", c: "a", t: "Ventilación y techo alto",
-          d: "Altura mínima recomendada: 3 metros. Es clave para evitar humedad, hongos y la nube de agua." }
+          d: "¿El agua corre sola hacia el desagüe? Si el piso es plano, hay que arreglarlo (presupuesto)." },
+        { id: "ventilacion", c: "a", t: "Buena ventilación y techo alto",
+          d: "¿El techo mide 3 metros o más y entra aire? Es clave para evitar humedad, hongos y la nube de agua." }
       ] },
 
     { id: "s5", n: 5, t: "Ubicación y alrededores",
       items: [
         { id: "visibilidad", c: "v", t: "Se ve desde la calle",
-          d: "¿Se ve el local desde la vía principal? Eso ayuda mucho a que lleguen clientes solos." },
+          d: "¿Se ve el local desde la vía? Eso ayuda mucho a que lleguen clientes solos." },
         { id: "flujo", c: "v", t: "Pasan muchas motos",
-          d: "¿Es vía principal, secundaria o de barrio? ¿Ves pasar muchas motos?" },
+          d: "¿Ves pasar muchas motos por la calle? Una vía principal es mejor que una de barrio." },
         { id: "parqueo", c: "v", t: "Parqueo para motos en espera",
-          d: "¿Dónde se parquean las motos mientras esperan turno?" },
-        { id: "competencia", c: "v", t: "Competencia cerca",
-          d: "¿Cuántos lavaderos hay a 1 km a la redonda? ¿Qué precios cobran?" },
-        { id: "internet", c: "v", t: "Internet",
-          d: "¿Hay internet o fibra óptica? Lo necesitas para el sistema de gestión, las cámaras y los pagos digitales." },
-        { id: "senal", c: "v", t: "Señal de celular",
-          d: "Revisa que entre buena señal de datos dentro del local. Sin señal no funciona el datáfono y los clientes se aburren esperando." },
-        { id: "vecinos", c: "v", t: "Vecinos",
-          d: "¿Quién está al lado? Buenos vecinos: taller de motos, montallantas, venta de repuestos. Malos vecinos: oficinas, panadería fina, restaurante elegante (se van a quejar por el ruido de la hidrolavadora)." },
-        { id: "seguridad", c: "v", t: "Seguridad de la zona",
-          d: "¿Es seguro dejar motos? ¿Hay vigilancia? Piensa en cámaras y en un seguro." }
+          d: "¿Hay dónde parquear las motos mientras esperan turno?" },
+        { id: "competencia", c: "v", t: "Poca competencia cerca",
+          d: "¿Hay pocos lavaderos a 1 km a la redonda? Anota cuántos hay y qué precios cobran." },
+        { id: "internet", c: "v", t: "Hay internet",
+          d: "¿Llega internet o fibra óptica? Lo necesitas para el sistema de gestión, las cámaras y los pagos digitales." },
+        { id: "senal", c: "v", t: "Buena señal de celular",
+          d: "¿Entran bien los datos dentro del local? Sin señal no funciona el datáfono y los clientes se aburren esperando." },
+        { id: "vecinos", c: "v", t: "Buenos vecinos",
+          d: "¿Los vecinos son negocios que no se van a quejar? Buenos vecinos: taller de motos, montallantas, venta de repuestos. Malos vecinos: oficinas, panadería fina, restaurante elegante (se van a quejar por el ruido de la hidrolavadora)." },
+        { id: "seguridad", c: "v", t: "Zona segura",
+          d: "¿Es seguro dejar motos ahí? ¿Hay vigilancia? Piensa en cámaras y en un seguro." }
       ] },
 
     { id: "s6", n: 6, t: "Negociar el arriendo",
       items: [
         { grupo: "Antes de firmar" },
         { id: "permiso-obra", c: "r", t: "El dueño deja hacer adecuaciones",
-          d: "Romper el piso para la trampa de grasas, pintar, hacer instalaciones eléctricas. Explícale claro lo que vas a hacer." },
+          d: "¿Deja romper el piso para la trampa de grasas, pintar y hacer instalaciones eléctricas? Explícale claro lo que vas a hacer." },
         { id: "gracia", c: "a", t: "Tiempo de gracia",
-          d: "Negocia mínimo 15 días sin pagar arriendo mientras haces las adecuaciones." },
+          d: "¿Te dan mínimo 15 días sin pagar arriendo mientras haces las adecuaciones? Negócialo." },
         { id: "duracion", c: "a", t: "Contrato de mínimo 1 año",
-          d: "Así alcanzas a recuperar lo que inviertes en adecuaciones." },
+          d: "¿El contrato es de 1 año o más? Así alcanzas a recuperar lo que inviertes en adecuaciones." },
         { grupo: "Lo que debe decir el contrato" },
-        { id: "renovacion", c: "a", t: "Renovación automática",
-          d: "¿El contrato se renueva solo? ¿Cuánto sube el arriendo?" },
-        { id: "mejoras", c: "a", t: "Mejoras al local",
-          d: "Deja escrito quién se queda con las adecuaciones fijas si se acaba el contrato (Código de Comercio, artículos 516 a 524: mejoras útiles y necesarias)." },
-        { id: "canon", c: "a", t: "Qué incluye el arriendo",
-          d: "¿Incluye administración, vigilancia y aseo de zonas comunes?" },
-        { id: "seguro", c: "v", t: "Seguro",
-          d: "Piensa en un seguro de responsabilidad civil para las motos que te dejan." },
-        { id: "aviso", c: "a", t: "Aviso en la fachada",
+        { id: "renovacion", c: "a", t: "Renovación y aumento por escrito",
+          d: "¿El contrato dice si se renueva solo y cuánto sube el arriendo cada año?" },
+        { id: "mejoras", c: "a", t: "Las adecuaciones quedan por escrito",
+          d: "¿El contrato dice quién se queda con las adecuaciones fijas si se acaba? (Código de Comercio, artículos 516 a 524: mejoras útiles y necesarias)." },
+        { id: "canon", c: "a", t: "Claro qué incluye el arriendo",
+          d: "¿Quedó claro si incluye administración, vigilancia y aseo de zonas comunes?" },
+        { id: "seguro", c: "v", t: "Seguro para las motos",
+          d: "¿Tienes pensado un seguro de responsabilidad civil para las motos que te dejan?" },
+        { id: "aviso", c: "a", t: "Dejan poner aviso en la fachada",
           d: "¿El dueño deja poner un aviso en la fachada? Es clave para que te vean." }
       ],
       tips: [
@@ -189,7 +191,8 @@
   function leer() {
     try {
       var s = JSON.parse(localStorage.getItem(CLAVE));
-      if (s && s.items) { s.alertas = s.alertas || {}; s.fotos = s.fotos || {}; s.nombre = s.nombre || ""; return s; }
+      if (s && s.items) { s.alertas = s.alertas || {};
+        Object.keys(s.alertas).forEach(function (k) { if (s.alertas[k] === "si") s.alertas[k] = "mal"; else if (s.alertas[k] === "no") s.alertas[k] = "bien"; }); s.fotos = s.fotos || {}; s.nombre = s.nombre || ""; return s; }
     } catch (e) {}
     return vacio();
   }
@@ -215,11 +218,11 @@
     ALERTAS.forEach(function (a) {
       var li = h("li", "cl-alerta");
       li.setAttribute("data-id", a.id);
-      li.appendChild(h("p", "cl-alerta-t", esc(a.t)));
+      li.appendChild(h("p", "cl-alerta-t", esc(a.q)));
       var g = h("div", "cl-sino");
       g.setAttribute("role", "group");
-      g.setAttribute("aria-label", a.t);
-      [["si", "Sí, pasa"], ["no", "No"]].forEach(function (op) {
+      g.setAttribute("aria-label", a.q);
+      [["bien", "Sí"], ["mal", "No"]].forEach(function (op) {
         var b = h("button", "cl-btn cl-" + op[0], op[1]);
         b.type = "button";
         b.setAttribute("data-v", op[0]);
@@ -304,7 +307,7 @@
 
   /* ---------- Veredicto ---------- */
   function veredicto() {
-    var alertasSi = ALERTAS.filter(function (a) { return E.alertas[a.id] === "si"; });
+    var alertasSi = ALERTAS.filter(function (a) { return E.alertas[a.id] === "mal"; });
     var alertasFaltan = ALERTAS.filter(function (a) { return !E.alertas[a.id]; });
     var filas = MINIMOS.map(function (m) {
       var vals = m.ids.map(function (id) { return E.items[id]; });
@@ -353,7 +356,7 @@
     });
 
     // Banner rojo
-    var hayAlerta = ALERTAS.some(function (a) { return E.alertas[a.id] === "si"; });
+    var hayAlerta = ALERTAS.some(function (a) { return E.alertas[a.id] === "mal"; });
     $("cl-descarta").hidden = !hayAlerta;
 
     // Progreso total
