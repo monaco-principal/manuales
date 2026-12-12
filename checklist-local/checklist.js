@@ -35,7 +35,7 @@
         "El último recibo del impuesto predial dice si el local es comercial o residencial. Pídeselo al dueño.",
         "Ve en persona a Planeación Municipal o a la Curaduría Urbana a confirmarlo. Esto es obligatorio después de decidir que quieres el local."
       ],
-      enlace: { url: "../uso-de-suelo/", t: "Cómo revisar el uso del suelo →" } },
+      enlace: { url: "../uso-de-suelo/ciudad/", t: "Dónde se revisa el uso del suelo en tu municipio →" } },
 
     { id: "s2", n: 2, t: "Agua y desagües",
       items: [
