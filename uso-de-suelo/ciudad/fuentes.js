@@ -4,9 +4,9 @@ window.FUENTES = {
  "05001": {
   "modo": "mapa",
   "mapa": {
-   "nombre": "MapGIS – consulta de usos del suelo (Alcaldía de Medellín)",
-   "url": "https://www.medellin.gov.co/mapgis9/tools/UsoSuelos.html?token=null",
-   "como": "Busca el local por dirección, matrícula o CBML, escoge la actividad (escribe 'lavado' o el código CIIU 4520) y dale 'Iniciar análisis'. Ahí mismo puedes generar el concepto en PDF con tus datos."
+   "nombre": "Mapas Medellín (geovisor de la Alcaldía)",
+   "url": "https://www.medellin.gov.co/mapgis9/mapa.jsp?aplicacion=1&css=css/app_mapas_medellin.css",
+   "como": "1) Cierra los avisos de bienvenida. 2) Arriba a la derecha toca el ícono de Utilidades y luego «Uso Suelo». 3) Escribe la dirección sin # ni guiones (ej.: CL 44 52 165) y toca Buscar: el mapa se acerca al predio. 4) En «Actividades urbanas» escribe 4520 y escoge «Servicios al vehículo liviano». 5) En «Estado» escoge «nuevo». 6) Toca «Iniciar análisis»."
   },
   "tramite": null,
   "presencial": {
@@ -15,7 +15,7 @@ window.FUENTES = {
    "telefono": "604 322 9133"
   },
   "extra": null,
-  "notas": "La consulta de MapGIS es de la Alcaldía y es gratis. El resultado sale por actividad: mira si el lavado queda 'permitido'. Algunos casos piden revisión de un profesional y no salen de una vez. Las curadurías también expiden el concepto, pero hay que ir o escribirles.",
+  "notas": "Ojo: la herramienta solo funciona dentro del mapa (Utilidades → Uso Suelo); abierta sola no encuentra nada. Si la dirección no aparece, busca por matrícula (sale en el recibo del predial). La consulta es gratis pero a veces la página falla al dar el resultado: si te pasa, toma pantallazo y pide el concepto en una curaduría. Las curadurías también expiden el concepto por escrito.",
   "verificado": "2026-12-12"
  },
  "05088": {
