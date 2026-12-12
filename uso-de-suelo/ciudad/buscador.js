@@ -138,7 +138,9 @@
       if (f.mapa) {
         h += '<div class="opcion"><h3>1 · Revisa el mapa (gratis)</h3>' +
           '<p>' + esc(f.mapa.nombre) + '. ' + esc(f.mapa.como || "") + '</p>' +
-          boton(f.mapa.url, "Abrir el mapa") + '</div>';
+          boton(f.mapa.url, "Abrir el mapa") +
+          (f.video ? '<p style="margin:14px 0 6px"><strong>Mira cómo se hace:</strong></p><video src="' + esc(f.video) + '" controls playsinline muted preload="metadata" style="width:100%;border-radius:12px;background:#000"></video>' : "") +
+          '</div>';
       }
       if (f.tramite) {
         h += '<div class="opcion"><h3>' + (f.mapa ? "2" : "1") + ' · Pide el concepto por escrito</h3>' +

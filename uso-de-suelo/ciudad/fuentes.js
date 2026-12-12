@@ -6,7 +6,7 @@ window.FUENTES = {
   "mapa": {
    "nombre": "Mapas Medellín (geovisor de la Alcaldía)",
    "url": "https://www.medellin.gov.co/mapgis9/mapa.jsp?aplicacion=1&css=css/app_mapas_medellin.css",
-   "como": "1) Cierra los avisos de bienvenida. 2) Arriba a la derecha toca el ícono de Utilidades y luego «Uso Suelo». 3) Escribe la dirección sin # ni guiones (ej.: CL 44 52 165) y toca Buscar: el mapa se acerca al predio. 4) En «Actividades urbanas» escribe 4520 y escoge «Servicios al vehículo liviano». 5) En «Estado» escoge «nuevo». 6) Toca «Iniciar análisis»."
+   "como": "1) Toca Aceptar en el aviso. 2) Arriba a la derecha toca el ícono de Utilidades y luego «Uso Suelo» (espera unos segundos a que cargue). 3) Escribe la dirección sin # ni guiones (ej.: CL 44 52 165) y toca Buscar: el mapa se acerca al predio. 4) En «Actividades urbanas» escribe 4520 y en la lista toca exactamente «Servicios al vehículo liviano» (no «pesado» ni «Servitecas»). 5) En la tabla, en «Estado», escoge «nuevo». 6) Toca «Iniciar análisis» y espera: sale la ventana «Resumen de actividades» con el resultado."
   },
   "tramite": null,
   "presencial": {
@@ -15,8 +15,9 @@ window.FUENTES = {
    "telefono": "604 322 9133"
   },
   "extra": null,
-  "notas": "Ojo: la herramienta solo funciona dentro del mapa (Utilidades → Uso Suelo); abierta sola no encuentra nada. Si la dirección no aparece, busca por matrícula (sale en el recibo del predial). La consulta es gratis pero a veces la página falla al dar el resultado: si te pasa, toma pantallazo y pide el concepto en una curaduría. Las curadurías también expiden el concepto por escrito.",
-  "verificado": "2026-12-12"
+  "notas": "Si el resumen dice permitido, toma pantallazo y ya puedes pedir el concepto. Si dice que el predio «requiere mayor análisis», usa el botón «Ingresar solicitud» de esa misma ventana. Si la dirección no aparece, busca por matrícula (sale en el recibo del predial). La herramienta solo funciona dentro del mapa (Utilidades → Uso Suelo). La consulta es gratis; las curadurías también expiden el concepto por escrito.",
+  "verificado": "2026-12-12",
+  "video": "tutoriales/medellin.mp4"
  },
  "05088": {
   "modo": "presencial",
