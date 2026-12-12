@@ -219,12 +219,8 @@ window.FUENTES = {
   "verificado": "2026-12-12"
  },
  "17001": {
-  "modo": "mapa+tramite",
-  "mapa": {
-   "nombre": "SIG Manizales – Normatividad POT urbano",
-   "url": "https://sig.manizales.gov.co:3344/webappbuilder/apps/6/",
-   "como": "Busca la dirección en el mapa y abre las capas del POT urbano para ver el área de actividad de la zona."
-  },
+  "modo": "tramite",
+  "mapa": null,
   "tramite": {
    "nombre": "Concepto de uso del suelo – Alcaldía de Manizales",
    "url": "https://manizales.gov.co/portafolio-servicios/concepto-de-uso-del-suelo/",
@@ -237,7 +233,7 @@ window.FUENTES = {
    "telefono": "606 892 80 00"
   },
   "extra": null,
-  "notas": "El trámite es gratis y 'parcialmente en línea'. El visor del SIG carga en un puerto raro (3344); si no abre, entra por sig.manizales.gov.co.",
+  "notas": "El mapa del POT de Manizales ahora pide usuario y contraseña (revisado el 12-dic-2026). El concepto es gratis y se pide radicando en la ventanilla virtual (ventanilla.manizales.gov.co) o en el CAM. El trámite es gratis y 'parcialmente en línea'. El visor del SIG carga en un puerto raro (3344); si no abre, entra por sig.manizales.gov.co.",
   "verificado": "2026-12-12"
  },
  "17873": {
@@ -339,9 +335,9 @@ window.FUENTES = {
  "08001": {
   "modo": "mapa+tramite",
   "mapa": {
-   "nombre": "Panorama Urbano – Secretaría Distrital de Planeación",
-   "url": "https://barranquilla.gov.co/planeacion/panorama-urbano",
-   "como": "Entre a Panorama Urbano desde esa página, busque por dirección o código catastral y mire el uso del suelo del predio."
+   "nombre": "Panorama Urbano (Secretaría de Planeación de Barranquilla)",
+   "url": "https://secplaneacion.barranquilla.gov.co/PanoramaUrbano/#/PanoramaUrbano",
+   "como": "1) Cierra la guía de bienvenida y escoge buscar por «Dirección». 2) Llena la dirección: tipo de vía (Calle), número (ej. 30) y número de la vía generadora (ej. 21); en la derecha escoge tu placa exacta y toca «Seleccionar dirección». 3) Toca «Consultar predio» y luego «Certificados». 4) En «Consulte certificado por palabra clave» escribe «reparacion de vehiculos» y toca Buscar: sale «Permitida» o un aviso de que NO está permitida. Para descargar el certificado piden nombre, cédula y correo."
   },
   "tramite": {
    "nombre": "Certificado de uso del suelo en línea (Panorama Urbano)",
@@ -351,7 +347,7 @@ window.FUENTES = {
   },
   "presencial": null,
   "extra": null,
-  "notas": "Las páginas de la alcaldía cargan. La plataforma Panorama Urbano (secplaneacion.barranquilla.gov.co:7000) no abrió el día de la revisión; si falla, llame a la línea 195 o vaya a la Calle 34 No. 43-31.",
+  "notas": "Las páginas de la alcaldía cargan. La plataforma Panorama Urbano (secplaneacion.barranquilla.gov.co:7000) no abrió el día de la revisión; si falla, llame a la línea 195 o vaya a la Calle 34 No. 43-31. Ojo: el 12-dic-2026 la plataforma tuvo caídas («el servidor backend no responde»); si te pasa, intenta más tarde.",
   "verificado": "2026-12-12"
  },
  "08758": {
@@ -1180,7 +1176,7 @@ window.FUENTES = {
    "nombre": "Consulta de uso de suelos – Alcaldía de Cúcuta",
    "url": "https://cucuta.gov.co/consulta-uso-de-suelos/",
    "costo": "Gratis (la página dice 'cero costos')",
-   "como": "Tenga a mano el código catastral (sale en el recibo del predial, empieza por 54-001-...). Escríbalo en la consulta y descargue el documento."
+   "como": "Escribe el número predial nacional de 30 dígitos (sale en el recibo del predial; también lo ves tocando el predio en el geovisor de la Alcaldía) y toca «Consultar». Salen los datos del predio y el botón «Descargar consulta», que baja el PDF con los usos permitidos. Es gratis."
   },
   "presencial": {
    "oficina": "Departamento Administrativo de Planeación / Curadurías Urbanas de Cúcuta",
@@ -1429,7 +1425,7 @@ window.FUENTES = {
   "mapa": {
    "nombre": "Consulta de uso del suelo – Alcaldía de Cali",
    "url": "https://www.cali.gov.co/tramites/uso-de-suelo/consulta",
-   "como": "Busque el predio por número predial nacional, por identificador del predio o en el mapa. Le sale qué actividades están permitidas, condicionadas o prohibidas y puede descargar el concepto."
+   "como": "1) En «Buscar por» escoge «Mapa». 2) En el buscador del mapa (arriba a la derecha) escribe la dirección, por ejemplo «Calle 15 10, Cali», y escoge el barrio en la lista. 3) Toca tu predio en el mapa y luego «Confirmar y cerrar». 4) En «Buscar código CIIU» escribe 4520 y escoge «Mantenimiento y reparación de vehículos automotores». 5) Abajo sale la respuesta: Permitido o No permitido, y el botón para descargar el concepto."
   },
   "tramite": null,
   "presencial": {
