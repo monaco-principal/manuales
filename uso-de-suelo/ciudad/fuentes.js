@@ -294,8 +294,12 @@ window.FUENTES = {
   "verificado": "2026-12-12"
  },
  "66682": {
-  "modo": "presencial",
-  "mapa": null,
+  "modo": "mapa",
+  "mapa": {
+   "nombre": "Colombia en Mapas (IGAC) – Consulta uso del suelo",
+   "url": "https://www.colombiaenmapas.gov.co/",
+   "como": "1) Acepta los términos y cierra la bienvenida. 2) Arriba, en el menú de consultas, escoge «Uso del suelo». 3) Acércate a tu municipio y haz clic sobre tu predio (o escribe sus coordenadas en «Coordenada» con WGS 84). 4) Abre la pestaña «Régimen de uso»: sale el área de actividad y la lista de usos permitidos y condicionados con su código CIIU. Busca el 4520 (mantenimiento y reparación de vehículos); si no aparece, no está permitido."
+  },
   "tramite": null,
   "presencial": {
    "oficina": "Secretaría de Planeación – Alcaldía de Santa Rosa de Cabal",
@@ -303,7 +307,7 @@ window.FUENTES = {
    "telefono": ""
   },
   "extra": null,
-  "notas": "No encontramos consulta en línea.",
+  "notas": "También se puede revisar en Colombia en Mapas (IGAC); a veces la consulta tarda o dice que no hay información, si pasa intenta tocando otro punto del predio. No encontramos consulta en línea.",
   "verificado": "2026-12-12"
  },
  "63001": {
@@ -320,8 +324,12 @@ window.FUENTES = {
   "verificado": "2026-12-12"
  },
  "63130": {
-  "modo": "presencial",
-  "mapa": null,
+  "modo": "mapa",
+  "mapa": {
+   "nombre": "Colombia en Mapas (IGAC) – Consulta uso del suelo",
+   "url": "https://www.colombiaenmapas.gov.co/",
+   "como": "1) Acepta los términos y cierra la bienvenida. 2) Arriba, en el menú de consultas, escoge «Uso del suelo». 3) Acércate a tu municipio y haz clic sobre tu predio (o escribe sus coordenadas en «Coordenada» con WGS 84). 4) Abre la pestaña «Régimen de uso»: sale el área de actividad y la lista de usos permitidos y condicionados con su código CIIU. Busca el 4520 (mantenimiento y reparación de vehículos); si no aparece, no está permitido."
+  },
   "tramite": null,
   "presencial": {
    "oficina": "Subsecretaría de Ordenamiento Territorial y Desarrollo Urbano y Rural – Alcaldía de Calarcá",
@@ -329,7 +337,7 @@ window.FUENTES = {
    "telefono": ""
   },
   "extra": null,
-  "notas": "No encontramos consulta en línea.",
+  "notas": "También se puede revisar en Colombia en Mapas (IGAC); a veces la consulta tarda o dice que no hay información, si pasa intenta tocando otro punto del predio. No encontramos consulta en línea.",
   "verificado": "2026-12-12"
  },
  "08001": {
@@ -444,8 +452,12 @@ window.FUENTES = {
   "verificado": "2026-12-12"
  },
  "47001": {
-  "modo": "presencial",
-  "mapa": null,
+  "modo": "mapa",
+  "mapa": {
+   "nombre": "Colombia en Mapas (IGAC) – Consulta uso del suelo",
+   "url": "https://www.colombiaenmapas.gov.co/",
+   "como": "1) Acepta los términos y cierra la bienvenida. 2) Arriba, en el menú de consultas, escoge «Uso del suelo». 3) Acércate a tu municipio y haz clic sobre tu predio (o escribe sus coordenadas en «Coordenada» con WGS 84). 4) Abre la pestaña «Régimen de uso»: sale el área de actividad y la lista de usos permitidos y condicionados con su código CIIU. Busca el 4520 (mantenimiento y reparación de vehículos); si no aparece, no está permitido."
+  },
   "tramite": null,
   "presencial": {
    "oficina": "Secretaría de Planeación – Control Urbano",
@@ -453,7 +465,7 @@ window.FUENTES = {
    "telefono": "42096600 ext. 1382"
   },
   "extra": null,
-  "notas": "Es gratis y demora unos 15 días hábiles. Lleve certificado de tradición, carta catastral, matrícula mercantil, foto de la fachada y el formato de solicitud. Se puede radicar en persona o por correo (planeacion@santamarta.gov.co). Colombia en Mapas (IGAC) anunció consulta de uso del suelo para Santa Marta en 2022, pero no lo pudimos confirmar.",
+  "notas": "También se puede revisar en Colombia en Mapas (IGAC); a veces la consulta tarda o dice que no hay información, si pasa intenta tocando otro punto del predio. Es gratis y demora unos 15 días hábiles. Lleve certificado de tradición, carta catastral, matrícula mercantil, foto de la fachada y el formato de solicitud. Se puede radicar en persona o por correo (planeacion@santamarta.gov.co). Colombia en Mapas (IGAC) anunció consulta de uso del suelo para Santa Marta en 2022, pero no lo pudimos confirmar.",
   "verificado": "2026-12-12"
  },
  "47189": {
@@ -708,8 +720,12 @@ window.FUENTES = {
   "verificado": "2026-12-12"
  },
  "25269": {
-  "modo": "presencial",
-  "mapa": null,
+  "modo": "mapa",
+  "mapa": {
+   "nombre": "Colombia en Mapas (IGAC) – Consulta uso del suelo",
+   "url": "https://www.colombiaenmapas.gov.co/",
+   "como": "1) Acepta los términos y cierra la bienvenida. 2) Arriba, en el menú de consultas, escoge «Uso del suelo». 3) Acércate a tu municipio y haz clic sobre tu predio (o escribe sus coordenadas en «Coordenada» con WGS 84). 4) Abre la pestaña «Régimen de uso»: sale el área de actividad y la lista de usos permitidos y condicionados con su código CIIU. Busca el 4520 (mantenimiento y reparación de vehículos); si no aparece, no está permitido."
+  },
   "tramite": null,
   "presencial": {
    "oficina": "Secretaría de Urbanismo – Alcaldía de Facatativá",
@@ -721,7 +737,7 @@ window.FUENTES = {
    "url": "https://www.vue.gov.co/tramites-y-consultas/consulta-de-usos-del-suelo",
    "como": "Escoja el departamento y Facatativá. Ahí salen el teléfono, el correo y el horario para que le digan, gratis y solo a título informativo, si la actividad se puede en esa dirección."
   },
-  "notas": "No encontramos visor ni trámite en línea. La VUE remite a la Secretaría de Urbanismo. La página de la alcaldía no abrió en la prueba.",
+  "notas": "También se puede revisar en Colombia en Mapas (IGAC); a veces la consulta tarda o dice que no hay información, si pasa intenta tocando otro punto del predio. No encontramos visor ni trámite en línea. La VUE remite a la Secretaría de Urbanismo. La página de la alcaldía no abrió en la prueba.",
   "verificado": "2026-12-12"
  },
  "25175": {
@@ -763,8 +779,12 @@ window.FUENTES = {
   "verificado": "2026-12-12"
  },
  "25899": {
-  "modo": "presencial",
-  "mapa": null,
+  "modo": "mapa",
+  "mapa": {
+   "nombre": "Colombia en Mapas (IGAC) – Consulta uso del suelo",
+   "url": "https://www.colombiaenmapas.gov.co/",
+   "como": "1) Acepta los términos y cierra la bienvenida. 2) Arriba, en el menú de consultas, escoge «Uso del suelo». 3) Acércate a tu municipio y haz clic sobre tu predio (o escribe sus coordenadas en «Coordenada» con WGS 84). 4) Abre la pestaña «Régimen de uso»: sale el área de actividad y la lista de usos permitidos y condicionados con su código CIIU. Busca el 4520 (mantenimiento y reparación de vehículos); si no aparece, no está permitido."
+  },
   "tramite": null,
   "presencial": {
    "oficina": "Secretaría de Planeación – Alcaldía de Zipaquirá",
@@ -776,7 +796,7 @@ window.FUENTES = {
    "url": "https://tramitesenlineazipaquira.gov.co/tramites/77/concepto-de-uso-del-suelo/",
    "como": "Ahí están los requisitos y el paso a paso."
   },
-  "notas": "Cuesta $17.100 y tarda 15 días hábiles. El portal lo marca 'parcialmente en línea', pero hay que radicar, pagar y recibir la visita al predio en persona.",
+  "notas": "También se puede revisar en Colombia en Mapas (IGAC); a veces la consulta tarda o dice que no hay información, si pasa intenta tocando otro punto del predio. Cuesta $17.100 y tarda 15 días hábiles. El portal lo marca 'parcialmente en línea', pero hay que radicar, pagar y recibir la visita al predio en persona.",
   "verificado": "2026-12-12"
  },
  "25290": {
@@ -1135,8 +1155,12 @@ window.FUENTES = {
   "verificado": "2026-12-12"
  },
  "68081": {
-  "modo": "tramite",
-  "mapa": null,
+  "modo": "mapa+tramite",
+  "mapa": {
+   "nombre": "Colombia en Mapas (IGAC) – Consulta uso del suelo",
+   "url": "https://www.colombiaenmapas.gov.co/",
+   "como": "1) Acepta los términos y cierra la bienvenida. 2) Arriba, en el menú de consultas, escoge «Uso del suelo». 3) Acércate a tu municipio y haz clic sobre tu predio (o escribe sus coordenadas en «Coordenada» con WGS 84). 4) Abre la pestaña «Régimen de uso»: sale el área de actividad y la lista de usos permitidos y condicionados con su código CIIU. Busca el 4520 (mantenimiento y reparación de vehículos); si no aparece, no está permitido."
+  },
   "tramite": {
    "nombre": "Concepto de uso del suelo – ventanilla PQRSD de la Alcaldía (radicación en línea)",
    "url": "https://sgd.barrancabermeja.gov.co/BARRANCA.Pqrs.Web/Home/Radicado",
@@ -1149,7 +1173,7 @@ window.FUENTES = {
    "telefono": "(607) 611 5555 ext. 2104-2107; curaduría (607) 612 2277"
   },
   "extra": null,
-  "notas": "Es la ventanilla general de PQRS, no un formulario solo para uso del suelo; así la registra la ficha oficial SUIT. Respuesta hasta 30 días. La curaduría también expide el concepto, solo en persona.",
+  "notas": "También se puede revisar en Colombia en Mapas (IGAC); a veces la consulta tarda o dice que no hay información, si pasa intenta tocando otro punto del predio. Es la ventanilla general de PQRS, no un formulario solo para uso del suelo; así la registra la ficha oficial SUIT. Respuesta hasta 30 días. La curaduría también expide el concepto, solo en persona.",
   "verificado": "2026-12-12"
  },
  "68679": {
@@ -1214,8 +1238,12 @@ window.FUENTES = {
   "verificado": "2026-12-12"
  },
  "54498": {
-  "modo": "presencial",
-  "mapa": null,
+  "modo": "mapa",
+  "mapa": {
+   "nombre": "Colombia en Mapas (IGAC) – Consulta uso del suelo",
+   "url": "https://www.colombiaenmapas.gov.co/",
+   "como": "1) Acepta los términos y cierra la bienvenida. 2) Arriba, en el menú de consultas, escoge «Uso del suelo». 3) Acércate a tu municipio y haz clic sobre tu predio (o escribe sus coordenadas en «Coordenada» con WGS 84). 4) Abre la pestaña «Régimen de uso»: sale el área de actividad y la lista de usos permitidos y condicionados con su código CIIU. Busca el 4520 (mantenimiento y reparación de vehículos); si no aparece, no está permitido."
+  },
   "tramite": null,
   "presencial": {
    "oficina": "Secretaría de Planeación – Alcaldía de Ocaña",
@@ -1223,7 +1251,7 @@ window.FUENTES = {
    "telefono": "(607) 563 6300 ext. 135"
   },
   "extra": null,
-  "notas": "No hay formulario en línea; la ficha SUIT dice que también se puede pedir por correo. Costo: 2 salarios mínimos diarios (unos $116.700 en 2026). Tarda unos 15 días hábiles.",
+  "notas": "También se puede revisar en Colombia en Mapas (IGAC); a veces la consulta tarda o dice que no hay información, si pasa intenta tocando otro punto del predio. No hay formulario en línea; la ficha SUIT dice que también se puede pedir por correo. Costo: 2 salarios mínimos diarios (unos $116.700 en 2026). Tarda unos 15 días hábiles.",
   "verificado": "2026-12-12"
  },
  "54518": {
@@ -1240,8 +1268,12 @@ window.FUENTES = {
   "verificado": "2026-12-12"
  },
  "50001": {
-  "modo": "tramite",
-  "mapa": null,
+  "modo": "mapa+tramite",
+  "mapa": {
+   "nombre": "Colombia en Mapas (IGAC) – Consulta uso del suelo",
+   "url": "https://www.colombiaenmapas.gov.co/",
+   "como": "1) Acepta los términos y cierra la bienvenida. 2) Arriba, en el menú de consultas, escoge «Uso del suelo». 3) Acércate a tu municipio y haz clic sobre tu predio (o escribe sus coordenadas en «Coordenada» con WGS 84). 4) Abre la pestaña «Régimen de uso»: sale el área de actividad y la lista de usos permitidos y condicionados con su código CIIU. Busca el 4520 (mantenimiento y reparación de vehículos); si no aparece, no está permitido."
+  },
   "tramite": {
    "nombre": "Concepto de uso del suelo – solicitud en línea de la Alcaldía de Villavicencio",
    "url": "https://historico.villavicencio.gov.co/Ciudadanos/Paginas/Solicitud-Tramite.aspx?IDRequest=5656",
@@ -1254,7 +1286,7 @@ window.FUENTES = {
    "telefono": "(608) 671 5824"
   },
   "extra": null,
-  "notas": "No encontramos mapa oficial del POT para consultar por dirección. La respuesta puede tardar hasta 30 días hábiles.",
+  "notas": "También se puede revisar en Colombia en Mapas (IGAC); a veces la consulta tarda o dice que no hay información, si pasa intenta tocando otro punto del predio. No encontramos mapa oficial del POT para consultar por dirección. La respuesta puede tardar hasta 30 días hábiles.",
   "verificado": "2026-12-12"
  },
  "50006": {
@@ -1307,8 +1339,12 @@ window.FUENTES = {
   "verificado": "2026-12-12"
  },
  "85001": {
-  "modo": "presencial",
-  "mapa": null,
+  "modo": "mapa",
+  "mapa": {
+   "nombre": "Colombia en Mapas (IGAC) – Consulta uso del suelo",
+   "url": "https://www.colombiaenmapas.gov.co/",
+   "como": "1) Acepta los términos y cierra la bienvenida. 2) Arriba, en el menú de consultas, escoge «Uso del suelo». 3) Acércate a tu municipio y haz clic sobre tu predio (o escribe sus coordenadas en «Coordenada» con WGS 84). 4) Abre la pestaña «Régimen de uso»: sale el área de actividad y la lista de usos permitidos y condicionados con su código CIIU. Busca el 4520 (mantenimiento y reparación de vehículos); si no aparece, no está permitido."
+  },
   "tramite": null,
   "presencial": {
    "oficina": "Curadurías Urbanas de Yopal (expiden el concepto); orientación en la Secretaría de Planeación",
@@ -1316,7 +1352,7 @@ window.FUENTES = {
    "telefono": "(608) 634 5913 ext. 1017"
   },
   "extra": null,
-  "notas": "La Alcaldía no tiene el concepto en el SUIT (en ciudades con curaduría lo da la curaduría). En 2022 se anunció consulta en 'Colombia en Mapas' del IGAC para Yopal, pero no pudimos confirmar que siga funcionando.",
+  "notas": "También se puede revisar en Colombia en Mapas (IGAC); a veces la consulta tarda o dice que no hay información, si pasa intenta tocando otro punto del predio. La Alcaldía no tiene el concepto en el SUIT (en ciudades con curaduría lo da la curaduría). En 2022 se anunció consulta en 'Colombia en Mapas' del IGAC para Yopal, pero no pudimos confirmar que siga funcionando.",
   "verificado": "2026-12-12"
  },
  "85010": {
@@ -1539,13 +1575,21 @@ window.FUENTES = {
    "direccion": "Edificio CAD, Calle 2 Cra 3, Centro",
    "telefono": ""
   },
-  "extra": null,
+  "extra": {
+   "nombre": "Colombia en Mapas (IGAC)",
+   "url": "https://www.colombiaenmapas.gov.co/",
+   "como": "Menú de consultas → «Uso del suelo» → clic en el predio → pestaña «Régimen de uso»."
+  },
   "notas": "La consulta en el mapa es gratis pero es informativa. El certificado oficial se pide y se paga en Planeación (piso 3). Correos: pot@buenaventura.gov.co y arq_planeacion@buenaventura.gov.co.",
   "verificado": "2026-12-12"
  },
  "19001": {
-  "modo": "tramite",
-  "mapa": null,
+  "modo": "mapa+tramite",
+  "mapa": {
+   "nombre": "Colombia en Mapas (IGAC) – Consulta uso del suelo",
+   "url": "https://www.colombiaenmapas.gov.co/",
+   "como": "1) Acepta los términos y cierra la bienvenida. 2) Arriba, en el menú de consultas, escoge «Uso del suelo». 3) Acércate a tu municipio y haz clic sobre tu predio (o escribe sus coordenadas en «Coordenada» con WGS 84). 4) Abre la pestaña «Régimen de uso»: sale el área de actividad y la lista de usos permitidos y condicionados con su código CIIU. Busca el 4520 (mantenimiento y reparación de vehículos); si no aparece, no está permitido."
+  },
   "tramite": {
    "nombre": "Uso comercial – Concepto de uso del suelo (Sede electrónica de Popayán)",
    "url": "https://tramites.popayan.gov.co/tramites/45/uso-comercial-concepto-uso-del-suelo/",
@@ -1558,7 +1602,7 @@ window.FUENTES = {
    "telefono": "(602) 822 0158"
   },
   "extra": null,
-  "notas": "Es 'parcialmente en línea': se pide por internet y la respuesta llega al correo. Para una consulta previa gratis, la Cámara de Comercio del Cauca atiende al (602) 824 3625 ext. 101-103.",
+  "notas": "También se puede revisar en Colombia en Mapas (IGAC); a veces la consulta tarda o dice que no hay información, si pasa intenta tocando otro punto del predio. Es 'parcialmente en línea': se pide por internet y la respuesta llega al correo. Para una consulta previa gratis, la Cámara de Comercio del Cauca atiende al (602) 824 3625 ext. 101-103.",
   "verificado": "2026-12-12"
  },
  "19698": {
@@ -1607,8 +1651,12 @@ window.FUENTES = {
   "verificado": "2026-12-12"
  },
  "52835": {
-  "modo": "presencial",
-  "mapa": null,
+  "modo": "mapa",
+  "mapa": {
+   "nombre": "Colombia en Mapas (IGAC) – Consulta uso del suelo",
+   "url": "https://www.colombiaenmapas.gov.co/",
+   "como": "1) Acepta los términos y cierra la bienvenida. 2) Arriba, en el menú de consultas, escoge «Uso del suelo». 3) Acércate a tu municipio y haz clic sobre tu predio (o escribe sus coordenadas en «Coordenada» con WGS 84). 4) Abre la pestaña «Régimen de uso»: sale el área de actividad y la lista de usos permitidos y condicionados con su código CIIU. Busca el 4520 (mantenimiento y reparación de vehículos); si no aparece, no está permitido."
+  },
   "tramite": null,
   "presencial": {
    "oficina": "Secretaría de Planeación de la alcaldía distrital",
@@ -1619,7 +1667,7 @@ window.FUENTES = {
    "nombre": "Colombia en Mapas (IGAC) – por confirmar",
    "url": "https://www.colombiaenmapas.gov.co/"
   },
-  "notas": "No hay herramienta propia en línea. La VUE remite a Colombia en Mapas (IGAC), pero no pudimos confirmar que muestre el uso del suelo de Tumaco.",
+  "notas": "También se puede revisar en Colombia en Mapas (IGAC); a veces la consulta tarda o dice que no hay información, si pasa intenta tocando otro punto del predio. No hay herramienta propia en línea. La VUE remite a Colombia en Mapas (IGAC), pero no pudimos confirmar que muestre el uso del suelo de Tumaco.",
   "verificado": "2026-12-12"
  },
  "41001": {
@@ -1693,8 +1741,12 @@ window.FUENTES = {
   "verificado": "2026-12-12"
  },
  "18001": {
-  "modo": "presencial",
-  "mapa": null,
+  "modo": "mapa",
+  "mapa": {
+   "nombre": "Colombia en Mapas (IGAC) – Consulta uso del suelo",
+   "url": "https://www.colombiaenmapas.gov.co/",
+   "como": "1) Acepta los términos y cierra la bienvenida. 2) Arriba, en el menú de consultas, escoge «Uso del suelo». 3) Acércate a tu municipio y haz clic sobre tu predio (o escribe sus coordenadas en «Coordenada» con WGS 84). 4) Abre la pestaña «Régimen de uso»: sale el área de actividad y la lista de usos permitidos y condicionados con su código CIIU. Busca el 4520 (mantenimiento y reparación de vehículos); si no aparece, no está permitido."
+  },
   "tramite": null,
   "presencial": {
    "oficina": "Secretaría de Planeación e Infraestructura",
@@ -1702,12 +1754,16 @@ window.FUENTES = {
    "telefono": ""
   },
   "extra": null,
-  "notas": "No hay consulta en línea. Para una consulta previa gratis, la Cámara de Comercio de Florencia atiende al (608) 435 3939 ext. 101.",
+  "notas": "También se puede revisar en Colombia en Mapas (IGAC); a veces la consulta tarda o dice que no hay información, si pasa intenta tocando otro punto del predio. No hay consulta en línea. Para una consulta previa gratis, la Cámara de Comercio de Florencia atiende al (608) 435 3939 ext. 101.",
   "verificado": "2026-12-12"
  },
  "86001": {
-  "modo": "presencial",
-  "mapa": null,
+  "modo": "mapa",
+  "mapa": {
+   "nombre": "Colombia en Mapas (IGAC) – Consulta uso del suelo",
+   "url": "https://www.colombiaenmapas.gov.co/",
+   "como": "1) Acepta los términos y cierra la bienvenida. 2) Arriba, en el menú de consultas, escoge «Uso del suelo». 3) Acércate a tu municipio y haz clic sobre tu predio (o escribe sus coordenadas en «Coordenada» con WGS 84). 4) Abre la pestaña «Régimen de uso»: sale el área de actividad y la lista de usos permitidos y condicionados con su código CIIU. Busca el 4520 (mantenimiento y reparación de vehículos); si no aparece, no está permitido."
+  },
   "tramite": null,
   "presencial": {
    "oficina": "Oficina de Planeación de la alcaldía",
@@ -1715,12 +1771,16 @@ window.FUENTES = {
    "telefono": ""
   },
   "extra": null,
-  "notas": "No hay consulta en línea. Correo: planeacion@mocoa-putumayo.gov.co. Consulta previa gratis en la Cámara de Comercio del Putumayo, sede Mocoa: (608) 429 5345.",
+  "notas": "También se puede revisar en Colombia en Mapas (IGAC); a veces la consulta tarda o dice que no hay información, si pasa intenta tocando otro punto del predio. No hay consulta en línea. Correo: planeacion@mocoa-putumayo.gov.co. Consulta previa gratis en la Cámara de Comercio del Putumayo, sede Mocoa: (608) 429 5345.",
   "verificado": "2026-12-12"
  },
  "91001": {
-  "modo": "presencial",
-  "mapa": null,
+  "modo": "mapa",
+  "mapa": {
+   "nombre": "Colombia en Mapas (IGAC) – Consulta uso del suelo",
+   "url": "https://www.colombiaenmapas.gov.co/",
+   "como": "1) Acepta los términos y cierra la bienvenida. 2) Arriba, en el menú de consultas, escoge «Uso del suelo». 3) Acércate a tu municipio y haz clic sobre tu predio (o escribe sus coordenadas en «Coordenada» con WGS 84). 4) Abre la pestaña «Régimen de uso»: sale el área de actividad y la lista de usos permitidos y condicionados con su código CIIU. Busca el 4520 (mantenimiento y reparación de vehículos); si no aparece, no está permitido."
+  },
   "tramite": null,
   "presencial": {
    "oficina": "Secretaría de Planeación e Infraestructura Física",
@@ -1731,7 +1791,177 @@ window.FUENTES = {
    "nombre": "Colombia en Mapas (IGAC) – por confirmar",
    "url": "https://www.colombiaenmapas.gov.co/"
   },
-  "notas": "No hay herramienta propia en línea. La VUE remite a Colombia en Mapas (IGAC), pero no pudimos confirmar que muestre el uso del suelo de Leticia.",
+  "notas": "También se puede revisar en Colombia en Mapas (IGAC); a veces la consulta tarda o dice que no hay información, si pasa intenta tocando otro punto del predio. No hay herramienta propia en línea. La VUE remite a Colombia en Mapas (IGAC), pero no pudimos confirmar que muestre el uso del suelo de Leticia.",
+  "verificado": "2026-12-12"
+ },
+ "15114": {
+  "modo": "mapa",
+  "mapa": {
+   "nombre": "Colombia en Mapas (IGAC) – Consulta uso del suelo",
+   "url": "https://www.colombiaenmapas.gov.co/",
+   "como": "1) Acepta los términos y cierra la bienvenida. 2) Arriba, en el menú de consultas, escoge «Uso del suelo». 3) Acércate a tu municipio y haz clic sobre tu predio (o escribe sus coordenadas en «Coordenada» con WGS 84). 4) Abre la pestaña «Régimen de uso»: sale el área de actividad y la lista de usos permitidos y condicionados con su código CIIU. Busca el 4520 (mantenimiento y reparación de vehículos); si no aparece, no está permitido."
+  },
+  "tramite": null,
+  "presencial": {
+   "oficina": "Secretaría de Planeación de la alcaldía",
+   "direccion": "",
+   "telefono": ""
+  },
+  "extra": null,
+  "notas": "La consulta en línea es del IGAC y es informativa: para el papel oficial pide el concepto en la Secretaría de Planeación.",
+  "verificado": "2026-12-12"
+ },
+ "15215": {
+  "modo": "mapa",
+  "mapa": {
+   "nombre": "Colombia en Mapas (IGAC) – Consulta uso del suelo",
+   "url": "https://www.colombiaenmapas.gov.co/",
+   "como": "1) Acepta los términos y cierra la bienvenida. 2) Arriba, en el menú de consultas, escoge «Uso del suelo». 3) Acércate a tu municipio y haz clic sobre tu predio (o escribe sus coordenadas en «Coordenada» con WGS 84). 4) Abre la pestaña «Régimen de uso»: sale el área de actividad y la lista de usos permitidos y condicionados con su código CIIU. Busca el 4520 (mantenimiento y reparación de vehículos); si no aparece, no está permitido."
+  },
+  "tramite": null,
+  "presencial": {
+   "oficina": "Secretaría de Planeación de la alcaldía",
+   "direccion": "",
+   "telefono": ""
+  },
+  "extra": null,
+  "notas": "La consulta en línea es del IGAC y es informativa: para el papel oficial pide el concepto en la Secretaría de Planeación.",
+  "verificado": "2026-12-12"
+ },
+ "15092": {
+  "modo": "mapa",
+  "mapa": {
+   "nombre": "Colombia en Mapas (IGAC) – Consulta uso del suelo",
+   "url": "https://www.colombiaenmapas.gov.co/",
+   "como": "1) Acepta los términos y cierra la bienvenida. 2) Arriba, en el menú de consultas, escoge «Uso del suelo». 3) Acércate a tu municipio y haz clic sobre tu predio (o escribe sus coordenadas en «Coordenada» con WGS 84). 4) Abre la pestaña «Régimen de uso»: sale el área de actividad y la lista de usos permitidos y condicionados con su código CIIU. Busca el 4520 (mantenimiento y reparación de vehículos); si no aparece, no está permitido."
+  },
+  "tramite": null,
+  "presencial": {
+   "oficina": "Secretaría de Planeación de la alcaldía",
+   "direccion": "",
+   "telefono": ""
+  },
+  "extra": null,
+  "notas": "La consulta en línea es del IGAC y es informativa: para el papel oficial pide el concepto en la Secretaría de Planeación.",
+  "verificado": "2026-12-12"
+ },
+ "15790": {
+  "modo": "mapa",
+  "mapa": {
+   "nombre": "Colombia en Mapas (IGAC) – Consulta uso del suelo",
+   "url": "https://www.colombiaenmapas.gov.co/",
+   "como": "1) Acepta los términos y cierra la bienvenida. 2) Arriba, en el menú de consultas, escoge «Uso del suelo». 3) Acércate a tu municipio y haz clic sobre tu predio (o escribe sus coordenadas en «Coordenada» con WGS 84). 4) Abre la pestaña «Régimen de uso»: sale el área de actividad y la lista de usos permitidos y condicionados con su código CIIU. Busca el 4520 (mantenimiento y reparación de vehículos); si no aparece, no está permitido."
+  },
+  "tramite": null,
+  "presencial": {
+   "oficina": "Secretaría de Planeación de la alcaldía",
+   "direccion": "",
+   "telefono": ""
+  },
+  "extra": null,
+  "notas": "La consulta en línea es del IGAC y es informativa: para el papel oficial pide el concepto en la Secretaría de Planeación.",
+  "verificado": "2026-12-12"
+ },
+ "15757": {
+  "modo": "mapa",
+  "mapa": {
+   "nombre": "Colombia en Mapas (IGAC) – Consulta uso del suelo",
+   "url": "https://www.colombiaenmapas.gov.co/",
+   "como": "1) Acepta los términos y cierra la bienvenida. 2) Arriba, en el menú de consultas, escoge «Uso del suelo». 3) Acércate a tu municipio y haz clic sobre tu predio (o escribe sus coordenadas en «Coordenada» con WGS 84). 4) Abre la pestaña «Régimen de uso»: sale el área de actividad y la lista de usos permitidos y condicionados con su código CIIU. Busca el 4520 (mantenimiento y reparación de vehículos); si no aparece, no está permitido."
+  },
+  "tramite": null,
+  "presencial": {
+   "oficina": "Secretaría de Planeación de la alcaldía",
+   "direccion": "",
+   "telefono": ""
+  },
+  "extra": null,
+  "notas": "La consulta en línea es del IGAC y es informativa: para el papel oficial pide el concepto en la Secretaría de Planeación.",
+  "verificado": "2026-12-12"
+ },
+ "15537": {
+  "modo": "mapa",
+  "mapa": {
+   "nombre": "Colombia en Mapas (IGAC) – Consulta uso del suelo",
+   "url": "https://www.colombiaenmapas.gov.co/",
+   "como": "1) Acepta los términos y cierra la bienvenida. 2) Arriba, en el menú de consultas, escoge «Uso del suelo». 3) Acércate a tu municipio y haz clic sobre tu predio (o escribe sus coordenadas en «Coordenada» con WGS 84). 4) Abre la pestaña «Régimen de uso»: sale el área de actividad y la lista de usos permitidos y condicionados con su código CIIU. Busca el 4520 (mantenimiento y reparación de vehículos); si no aparece, no está permitido."
+  },
+  "tramite": null,
+  "presencial": {
+   "oficina": "Secretaría de Planeación de la alcaldía",
+   "direccion": "",
+   "telefono": ""
+  },
+  "extra": null,
+  "notas": "La consulta en línea es del IGAC y es informativa: para el papel oficial pide el concepto en la Secretaría de Planeación.",
+  "verificado": "2026-12-12"
+ },
+ "15723": {
+  "modo": "mapa",
+  "mapa": {
+   "nombre": "Colombia en Mapas (IGAC) – Consulta uso del suelo",
+   "url": "https://www.colombiaenmapas.gov.co/",
+   "como": "1) Acepta los términos y cierra la bienvenida. 2) Arriba, en el menú de consultas, escoge «Uso del suelo». 3) Acércate a tu municipio y haz clic sobre tu predio (o escribe sus coordenadas en «Coordenada» con WGS 84). 4) Abre la pestaña «Régimen de uso»: sale el área de actividad y la lista de usos permitidos y condicionados con su código CIIU. Busca el 4520 (mantenimiento y reparación de vehículos); si no aparece, no está permitido."
+  },
+  "tramite": null,
+  "presencial": {
+   "oficina": "Secretaría de Planeación de la alcaldía",
+   "direccion": "",
+   "telefono": ""
+  },
+  "extra": null,
+  "notas": "La consulta en línea es del IGAC y es informativa: para el papel oficial pide el concepto en la Secretaría de Planeación.",
+  "verificado": "2026-12-12"
+ },
+ "15755": {
+  "modo": "mapa",
+  "mapa": {
+   "nombre": "Colombia en Mapas (IGAC) – Consulta uso del suelo",
+   "url": "https://www.colombiaenmapas.gov.co/",
+   "como": "1) Acepta los términos y cierra la bienvenida. 2) Arriba, en el menú de consultas, escoge «Uso del suelo». 3) Acércate a tu municipio y haz clic sobre tu predio (o escribe sus coordenadas en «Coordenada» con WGS 84). 4) Abre la pestaña «Régimen de uso»: sale el área de actividad y la lista de usos permitidos y condicionados con su código CIIU. Busca el 4520 (mantenimiento y reparación de vehículos); si no aparece, no está permitido."
+  },
+  "tramite": null,
+  "presencial": {
+   "oficina": "Secretaría de Planeación de la alcaldía",
+   "direccion": "",
+   "telefono": ""
+  },
+  "extra": null,
+  "notas": "La consulta en línea es del IGAC y es informativa: para el papel oficial pide el concepto en la Secretaría de Planeación.",
+  "verificado": "2026-12-12"
+ },
+ "19845": {
+  "modo": "mapa",
+  "mapa": {
+   "nombre": "Colombia en Mapas (IGAC) – Consulta uso del suelo",
+   "url": "https://www.colombiaenmapas.gov.co/",
+   "como": "1) Acepta los términos y cierra la bienvenida. 2) Arriba, en el menú de consultas, escoge «Uso del suelo». 3) Acércate a tu municipio y haz clic sobre tu predio (o escribe sus coordenadas en «Coordenada» con WGS 84). 4) Abre la pestaña «Régimen de uso»: sale el área de actividad y la lista de usos permitidos y condicionados con su código CIIU. Busca el 4520 (mantenimiento y reparación de vehículos); si no aparece, no está permitido."
+  },
+  "tramite": null,
+  "presencial": {
+   "oficina": "Secretaría de Planeación de la alcaldía",
+   "direccion": "",
+   "telefono": ""
+  },
+  "extra": null,
+  "notas": "La consulta en línea es del IGAC y es informativa: para el papel oficial pide el concepto en la Secretaría de Planeación.",
+  "verificado": "2026-12-12"
+ },
+ "25322": {
+  "modo": "mapa",
+  "mapa": {
+   "nombre": "Colombia en Mapas (IGAC) – Consulta uso del suelo",
+   "url": "https://www.colombiaenmapas.gov.co/",
+   "como": "1) Acepta los términos y cierra la bienvenida. 2) Arriba, en el menú de consultas, escoge «Uso del suelo». 3) Acércate a tu municipio y haz clic sobre tu predio (o escribe sus coordenadas en «Coordenada» con WGS 84). 4) Abre la pestaña «Régimen de uso»: sale el área de actividad y la lista de usos permitidos y condicionados con su código CIIU. Busca el 4520 (mantenimiento y reparación de vehículos); si no aparece, no está permitido."
+  },
+  "tramite": null,
+  "presencial": {
+   "oficina": "Secretaría de Planeación de la alcaldía",
+   "direccion": "",
+   "telefono": ""
+  },
+  "extra": null,
+  "notas": "La consulta en línea es del IGAC y es informativa: para el papel oficial pide el concepto en la Secretaría de Planeación.",
   "verificado": "2026-12-12"
  }
 };
